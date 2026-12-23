@@ -1,0 +1,1054 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSETIFY — Sandbox: Market Shock Scenarios</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest': '#244638',
+        'sage': '#74866A',
+        'terracotta': '#B86F4B',
+        'brass': '#C49A58',
+        'sand': '#D7C6AA',
+        'mist-sage': '#DCE5D8',
+        'asset-real-estate': '#78865B',
+        'asset-automobiles': '#BC704A',
+        'asset-gold': '#B8944F',
+        'asset-luxury': '#9A806C',
+        'asset-stocks': '#397A59',
+        'asset-mutual-funds': '#839B83',
+        'asset-crypto': '#707E72',
+        'light-primary': '#244638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D8',
+        'light-on-primary-container': '#143629',
+        'light-secondary': '#74866A',
+        'light-on-secondary': '#0F1C0A',
+        'light-accent': '#B86F4B',
+        'light-on-accent': '#191919',
+        'light-background': '#F7F5EF',
+        'light-on-background': '#252D27',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252D27',
+        'light-surface-subtle': '#EEECE4',
+        'light-on-surface-subtle': '#252D27',
+        'light-text-secondary': '#6A6F67',
+        'light-border': '#DFE2D9',
+        'light-success': '#287A50',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B7791F',
+        'light-on-warning': '#1F1F1F',
+        'light-danger': '#B5473C',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#657B72',
+        'light-on-info': '#FFFFFF',
+        'light-xp': '#B18A43',
+        'light-on-xp': '#2A2A2A',
+        'dark-primary': '#75BE8C',
+        'dark-on-primary': '#002115',
+        'dark-primary-container': '#2B4D3F',
+        'dark-on-primary-container': '#C5EBD7',
+        'dark-secondary': '#9EB193',
+        'dark-on-secondary': '#101F0B',
+        'dark-accent': '#E99770',
+        'dark-on-accent': '#351000',
+        'dark-background': '#171D19',
+        'dark-on-background': '#F0F0E8',
+        'dark-surface': '#202923',
+        'dark-on-surface': '#F0F0E8',
+        'dark-surface-subtle': '#29352D',
+        'dark-on-surface-subtle': '#F0F0E8',
+        'dark-text-secondary': '#A8B2A7',
+        'dark-border': '#39463C',
+        'dark-success': '#75BE8C',
+        'dark-on-success': '#002115',
+        'dark-warning': '#E4B65C',
+        'dark-on-warning': '#281800',
+        'dark-danger': '#F08B7F',
+        'dark-on-danger': '#410002',
+        'dark-info': '#A0B9AA',
+        'dark-on-info': '#161D1A',
+        'dark-xp': '#D8B76C',
+        'dark-on-xp': '#281800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'kpi': ['"Manrope"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'kpi-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'editorial-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'editorial-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div id="assetify-global-nav" data-active-nav="practise"></div>
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Focused Task Flow Header -->
+    <div class="bg-light-surface/70 dark:bg-dark-surface/70 border-b border-light-border dark:border-dark-border"><div class="w-full max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-md flex-wrap">
+      <a href="../sandbox-overview/SandboxOverview.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Sandbox Overview</span>
+      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Simulated Scenario · No Real Money</span>
+      </div>
+    </div></div>
+
+    <main class="w-full max-w-[1280px] mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Scenario Header & Progress -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-0.5 rounded bg-light-surface-subtle text-light-on-surface-subtle font-label text-label-sm">Scenario 2 of 4 · Round 2 of 3</span>
+            <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded bg-light-warning text-light-on-warning font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility_off</span>
+              <span>Historical Date Masked</span>
+            </span>
+          </div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface">Educational Market Shock Simulations</h1>
+          <p class="font-body text-body-md text-light-text-secondary max-w-2xl">Practise capital allocation under realistic macro shocks using virtual capital only. Historical dates stay hidden until you lock in your decision to prevent hindsight bias.</p>
+        </div>
+
+        <div class="w-full md:w-64 flex flex-col gap-1.5">
+          <div class="flex justify-between font-label text-label-sm text-light-text-secondary tabular-nums">
+            <span>Scenario Progress</span>
+            <span>66%</span>
+          </div>
+          <div class="h-2 w-full rounded-full bg-light-surface-subtle overflow-hidden">
+            <div class="h-full w-2/3 rounded-full bg-light-primary"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scenario Selector Tabs -->
+      <nav aria-label="Educational market shock scenarios" class="flex flex-wrap gap-gutter-sm">
+        <button type="button" data-scenario="rate-hike" aria-pressed="true" class="scenario-tab px-gutter-md py-2 rounded-md border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors">
+          1. Interest Rate Hike (+150 bps)
+        </button>
+        <button type="button" data-scenario="price-fall" aria-pressed="false" class="scenario-tab px-gutter-md py-2 rounded-md border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer transition-colors">
+          2. Equity Drawdown (-22%)
+        </button>
+        <button type="button" data-scenario="fuel-surge" aria-pressed="false" class="scenario-tab px-gutter-md py-2 rounded-md border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer transition-colors">
+          3. Fuel &amp; Logistics Surge (+35%)
+        </button>
+        <button type="button" data-scenario="liquidity-crunch" aria-pressed="false" class="scenario-tab px-gutter-md py-2 rounded-md border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer transition-colors">
+          4. Market Disruption
+        </button>
+      </nav>
+
+      <!-- Main 12-Col Grid: Shock Brief + Chart (Left 7) & Decision Panel (Right 5) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 7 Columns -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Instructions & Shock Brief -->
+          <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span id="shock-period-badge" class="font-label text-label-sm text-light-text-secondary">Simulated Window: Period Alpha (Date Masked)</span>
+              <span id="shock-severity-badge" class="px-gutter-sm py-0.5 rounded bg-light-danger text-light-on-danger font-label text-label-sm">Macro Shock: Tightening Cycle</span>
+            </div>
+
+            <h2 id="shock-title" class="font-title text-title-lg text-light-on-surface">Central Bank Raises Policy Rate by 150 bps Across Two Quarters</h2>
+            <p id="shock-desc" class="font-body text-body-md text-light-text-secondary">Borrowing costs rise sharply. Residential EMI affordability tightens, long-duration bond prices dip, and growth equities face valuation compression while gold and short-term liquidity hold steady.</p>
+
+            <!-- Simulated Impact Summary -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-border">
+              <div class="p-gutter-sm rounded bg-light-surface-subtle">
+                <div class="font-label text-label-sm text-light-on-surface-subtle">Simulated Portfolio</div>
+                <div id="shock-port-val" class="font-kpi text-kpi-md tabular-nums text-light-on-surface">₹11,34,300</div>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-subtle">
+                <div class="font-label text-label-sm text-light-on-surface-subtle">Shock Impact (Sim)</div>
+                <div id="shock-impact-val" class="font-kpi text-kpi-md tabular-nums text-light-danger">-₹1,14,200 (-9.1%)</div>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-subtle">
+                <div class="font-label text-label-sm text-light-on-surface-subtle">Virtual Cash Available</div>
+                <div class="font-kpi text-kpi-md tabular-nums text-light-on-surface">₹2,51,500</div>
+              </div>
+            </div>
+
+            <!-- Simulated Trajectory SVG -->
+            <div class="pt-gutter-sm">
+              <div class="flex items-center justify-between mb-gutter-xs font-label text-label-sm text-light-text-secondary">
+                <span>Simulated Portfolio Trajectory (Up to Decision Point)</span>
+                <span>All figures simulated</span>
+              </div>
+              <svg viewBox="0 0 560 170" class="w-full h-44" role="img" aria-label="Simulated portfolio value trajectory during market shock">
+                <line x1="0" y1="140" x2="560" y2="140" stroke="#DFE2D9" stroke-width="1"></line>
+                <line x1="0" y1="90" x2="560" y2="90" stroke="#DFE2D9" stroke-dasharray="4 4" stroke-width="1"></line>
+                <line x1="0" y1="40" x2="560" y2="40" stroke="#DFE2D9" stroke-dasharray="4 4" stroke-width="1"></line>
+                <!-- Decision Point Marker -->
+                <line x1="390" y1="16" x2="390" y2="148" stroke="#B86F4B" stroke-dasharray="4 4" stroke-width="1.5"></line>
+                <text x="396" y="26" fill="#B86F4B" font-size="11" font-family="Inter, sans-serif">Decision Point</text>
+                <!-- Portfolio Line -->
+                <polyline id="shock-svg-line" fill="none" stroke="#244638" stroke-width="3" points="16,52 95,48 180,62 265,88 330,112 390,120"></polyline>
+                <circle id="shock-svg-dot" cx="390" cy="120" r="5" fill="#B86F4B"></circle>
+                <!-- Future Masked Zone -->
+                <rect x="392" y="16" width="160" height="124" fill="#EEECE4" opacity="0.65"></rect>
+                <text x="414" y="82" fill="#252D27" font-size="11" font-family="Inter, sans-serif">Outcome Masked</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Clear Risk & Behavioural Explanation -->
+          <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Educational Risk &amp; Asset-Class Sensitivity</h3>
+            <ul id="shock-risk-list" class="flex flex-col gap-gutter-xs font-body text-body-md text-light-text-secondary">
+              <li>• <strong>Real Estate:</strong> Higher mortgage rates cool buyer demand and slow short-term price appreciation.</li>
+              <li>• <strong>Stocks &amp; Mutual Funds:</strong> Higher discount rates compress high-multiple growth valuations.</li>
+              <li>• <strong>Gold &amp; Virtual Cash:</strong> Liquidity provides optionality to rebalance without forced selling.</li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Right 5 Columns: Decision Form -->
+        <aside class="lg:col-span-5 bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-md text-light-on-surface">Your Simulated Decision</h2>
+            <span class="font-label text-label-sm text-light-text-secondary">Virtual Capital Only</span>
+          </div>
+
+          <p class="font-body text-body-sm text-light-text-secondary">Select one allocation response for Round 2. Your choice will be benchmarked against seeded baselines in the results view.</p>
+
+          <form id="decision-form" class="flex flex-col gap-gutter-sm" novalidate>
+            <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md border border-light-border hover:border-light-primary cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-container/30 transition-colors">
+              <input type="radio" name="scenario_choice" value="rebalance" class="mt-1 text-light-primary focus:ring-light-primary" checked>
+              <span class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface">Hold Core &amp; Rebalance 10% into Gold / Short Debt</span>
+                <span class="font-body text-body-sm text-light-text-secondary">Keeps long-term equity exposure intact while dampening rate volatility.</span>
+              </span>
+            </label>
+
+            <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md border border-light-border hover:border-light-primary cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-container/30 transition-colors">
+              <input type="radio" name="scenario_choice" value="deploy-cash" class="mt-1 text-light-primary focus:ring-light-primary">
+              <span class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface">Deploy ₹1,00,000 Virtual Cash into Quality Equities</span>
+                <span class="font-body text-body-sm text-light-text-secondary">Uses cash buffer to buy at lower simulated valuations; increases drawdown risk if rates keep rising.</span>
+              </span>
+            </label>
+
+            <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md border border-light-border hover:border-light-primary cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-container/30 transition-colors">
+              <input type="radio" name="scenario_choice" value="exit-cash" class="mt-1 text-light-primary focus:ring-light-primary">
+              <span class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface">Exit 50% Equities into Virtual Cash</span>
+                <span class="font-body text-body-sm text-light-text-secondary">Cuts near-term volatility but risks locking in losses and missing recovery.</span>
+              </span>
+            </label>
+
+            <label class="flex items-start gap-gutter-sm p-gutter-md rounded-md border border-light-border hover:border-light-primary cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary-container/30 transition-colors">
+              <input type="radio" name="scenario_choice" value="do-nothing" class="mt-1 text-light-primary focus:ring-light-primary">
+              <span class="flex flex-col gap-0.5">
+                <span class="font-label text-label-lg text-light-on-surface">Stay Passive (No Simulated Changes)</span>
+                <span class="font-body text-body-sm text-light-text-secondary">Avoids simulated transaction fees and tests portfolio resilience as-is.</span>
+              </span>
+            </label>
+
+            <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <label for="decision-note" class="font-label text-label-md text-light-on-surface">Reasoning Note (Optional)</label>
+              <textarea id="decision-note" rows="2" placeholder="Why does this fit your risk horizon?" class="rounded border-light-border bg-light-background font-body text-body-sm"></textarea>
+            </div>
+
+            <div id="decision-feedback" hidden class="p-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container font-body text-body-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span>Simulated Decision Recorded</span>
+              </div>
+              <p>Your virtual allocation has been logged. Continue to reveal the masked historical period and compare your outcome against seeded baselines.</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+              <button type="submit" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 cursor-pointer transition-colors">
+                Lock In Simulated Decision
+              </button>
+              <a href="../sandbox-results/SandboxResults.html" class="flex-1 py-2.5 px-gutter-md rounded-md border border-light-primary text-light-primary text-center font-label text-label-lg hover:bg-light-surface-subtle transition-colors">
+                View Results &amp; Reveal
+              </a>
+            </div>
+          </form>
+
+          <p class="font-body text-body-sm text-light-text-secondary pt-gutter-xs border-t border-light-border">
+            Educational simulation only. Uses virtual capital with simulated fees and prices; never real money or brokerage execution.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SCENARIOS = {
+      "rate-hike": {
+        period: "Simulated Window: Period Alpha (Date Masked)",
+        severity: "Macro Shock: Tightening Cycle",
+        title: "Central Bank Raises Policy Rate by 150 bps Across Two Quarters",
+        desc: "Borrowing costs rise sharply. Residential EMI affordability tightens, long-duration bond prices dip, and growth equities face valuation compression while gold and short-term liquidity hold steady.",
+        portVal: "₹11,34,300",
+        impact: "-₹1,14,200 (-9.1%)",
+        points: "16,52 95,48 180,62 265,88 330,112 390,120",
+        dotY: "120"
+      },
+      "price-fall": {
+        period: "Simulated Window: Period Beta (Date Masked)",
+        severity: "Macro Shock: -22% Equity Drawdown",
+        title: "Broad Equity Indices Drop 22% Over 14 Weeks Amid Global Risk-Off",
+        desc: "High-beta stocks and mid-cap mutual funds see steep paper drawdowns. Gold acts as a partial ballast, while illiquid assets show delayed price discovery.",
+        portVal: "₹10,68,900",
+        impact: "-₹1,79,600 (-14.4%)",
+        points: "16,38 95,58 180,86 265,112 330,128 390,132",
+        dotY: "132"
+      },
+      "fuel-surge": {
+        period: "Simulated Window: Period Gamma (Date Masked)",
+        severity: "Macro Shock: +35% Energy & Freight",
+        title: "Crude & Logistics Costs Surge 35%, Pressuring Auto & Consumer Margins",
+        desc: "Higher fuel prices raise automobile ownership costs and compress transport-heavy sectors, while inflation-hedged real assets and gold retain purchasing power.",
+        portVal: "₹11,76,400",
+        impact: "-₹72,100 (-5.8%)",
+        points: "16,46 95,52 180,64 265,78 330,94 390,104",
+        dotY: "104"
+      },
+      "liquidity-crunch": {
+        period: "Simulated Window: Period Delta (Date Masked)",
+        severity: "Macro Shock: Liquidity Disruption",
+        title: "Credit Spreads Widen & Secondary Market Volumes Thin Out",
+        desc: "Illiquid holdings such as luxury goods and direct property take longer to price or exit without steep discounts, rewarding portfolios with an accessible cash reserve.",
+        portVal: "₹11,12,000",
+        impact: "-₹1,36,500 (-10.9%)",
+        points: "16,44 95,50 180,74 265,98 330,116 390,124",
+        dotY: "124"
+      }
+    };
+
+    document.querySelectorAll(".scenario-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.scenario;
+        const data = SCENARIOS[key];
+        if (!data) return;
+        document.querySelectorAll(".scenario-tab").forEach((t) => {
+          const active = t === btn;
+          t.setAttribute("aria-pressed", active ? "true" : "false");
+          t.className = active
+            ? "scenario-tab px-gutter-md py-2 rounded-md border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer transition-colors"
+            : "scenario-tab px-gutter-md py-2 rounded-md border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-md cursor-pointer transition-colors";
+        });
+        document.getElementById("shock-period-badge").textContent = data.period;
+        document.getElementById("shock-severity-badge").textContent = data.severity;
+        document.getElementById("shock-title").textContent = data.title;
+        document.getElementById("shock-desc").textContent = data.desc;
+        document.getElementById("shock-port-val").textContent = data.portVal;
+        document.getElementById("shock-impact-val").textContent = data.impact;
+        document.getElementById("shock-svg-line").setAttribute("points", data.points);
+        document.getElementById("shock-svg-dot").setAttribute("cy", data.dotY);
+      });
+    });
+
+    document.getElementById("decision-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("decision-feedback").hidden = false;
+    });
+  </script>
+  <script>(function () {
+  const NAV_DATA = [
+    {
+      id: 'overview',
+      label: 'Overview',
+      groups: [
+        {
+          title: 'Workspace',
+          items: [
+            { label: 'Dashboard', desc: 'Net worth, readiness & daily focus', href: '../main-dashboard/MainDashboard.html', icon: 'dashboard' },
+            { label: 'My Roadmap', desc: '30/60/90-day personalised learning plan', href: '../onboarding-roadmap/OnboardingRoadmap.html', icon: 'route' },
+            { label: 'Recent Activity', desc: 'Completed lessons, quizzes & XP logs', href: '../learn-progress/LearnProgress.html', icon: 'history' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'learn',
+      label: 'Learn',
+      groups: [
+        {
+          title: 'Asset Classes',
+          items: [
+            { label: 'Real Estate', desc: 'RERA, carpet area, title & yields', href: '../asset-classes/AssetClasses.html#real-estate', icon: 'apartment' },
+            { label: 'Automobiles', desc: 'True cost, depreciation & VIN checks', href: '../asset-classes/AssetClasses.html#automobiles', icon: 'directions_car' },
+            { label: 'Gold', desc: 'Hallmarking, bullion & sovereign gold', href: '../asset-classes/AssetClasses.html#gold', icon: 'monetization_on' },
+            { label: 'Luxury Goods', desc: 'Provenance, resale & authentication', href: '../asset-classes/AssetClasses.html#luxury', icon: 'diamond' },
+            { label: 'Stocks', desc: 'Fundamentals, moat & valuation', href: '../asset-classes/AssetClasses.html#stocks', icon: 'candlestick_chart' },
+            { label: 'Mutual Funds', desc: 'Expense ratios, overlap & SIPs', href: '../asset-classes/AssetClasses.html#mutual-funds', icon: 'pie_chart' },
+            { label: 'Cryptocurrency', desc: 'Custody, volatility & tax rules', href: '../asset-classes/AssetClasses.html#crypto', icon: 'currency_bitcoin' }
+          ]
+        },
+        {
+          title: 'My Learning',
+          items: [
+            { label: 'Course Catalogue', desc: 'Structured tracks across 7 asset classes', href: '../learn-catalog/LearnCatalog.html', icon: 'menu_book' },
+            { label: 'My Learning', desc: 'Active syllabus & module progress', href: '../learn-course-detail/LearnCourseDetail.html', icon: 'school' },
+            { label: 'Lesson Player', desc: 'Interactive reading & audio lessons', href: '../learn-lesson-player/LearnLessonPlayer.html', icon: 'play_circle' },
+            { label: 'Quiz and Assessments', desc: 'Test concepts & earn XP', href: '../learn-quiz/LearnQuiz.html', icon: 'quiz' },
+            { label: 'Review Queue', desc: 'Spaced-repetition revision cards', href: '../learn-mastery/LearnMastery.html', icon: 'event_repeat' }
+          ]
+        },
+        {
+          title: 'Progress',
+          items: [
+            { label: 'Concept Mastery', desc: 'Topic strength & weak-area radar', href: '../learn-mastery/LearnMastery.html', icon: 'psychology' },
+            { label: 'Adaptive Learning', desc: 'Multilingual & voice-first study', href: '../voice-multilingual-learning/VoiceMultilingualLearning.html', icon: 'record_voice_over' },
+            { label: 'Offline & Sync', desc: 'Saved lessons for low-bandwidth mode', href: '../offline-learning-sync/OfflineLearningSync.html', icon: 'cloud_download' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'practise',
+      label: 'Practise',
+      groups: [
+        {
+          title: 'Virtual Sandbox',
+          items: [
+            { label: 'Virtual Sandbox', desc: 'Risk-free multi-asset simulation', href: '../sandbox-overview/SandboxOverview.html', icon: 'science' },
+            { label: 'Asset Explorer', desc: 'Browse 7 simulated asset classes', href: '../sandbox-catalogue/SandboxCatalogue.html', icon: 'explore' },
+            { label: 'Virtual Portfolio', desc: 'Simulated holdings & allocation', href: '../sandbox-overview/SandboxOverview.html', icon: 'account_balance_wallet' },
+            { label: 'Virtual Transactions', desc: 'Execute simulated buy/sell orders', href: '../sandbox-asset-detail/SandboxAssetDetail.html', icon: 'swap_horiz' }
+          ]
+        },
+        {
+          title: 'Market Scenarios',
+          items: [
+            { label: 'Market Scenarios', desc: 'Historical & macro stress tests', href: '../sandbox-scenarios/SandboxScenarios.html', icon: 'timeline' },
+            { label: 'Hidden-Date Simulation', desc: 'Make decisions without hindsight', href: '../sandbox-scenarios/SandboxScenarios.html', icon: 'visibility_off' },
+            { label: 'Market Shock Scenarios', desc: 'Rate hikes, crashes & liquidity crunches', href: '../sandbox-scenarios/SandboxScenarios.html', icon: 'bolt' }
+          ]
+        },
+        {
+          title: 'Performance & Skill',
+          items: [
+            { label: 'Performance Analysis', desc: 'Return attribution & drawdowns', href: '../sandbox-results/SandboxResults.html', icon: 'analytics' },
+            { label: 'Diversification Analysis', desc: 'Correlation & concentration checks', href: '../sandbox-results/SandboxResults.html', icon: 'donut_large' },
+            { label: 'Luck vs Skill Analysis', desc: 'Separate timing luck from process', href: '../sandbox-results/SandboxResults.html', icon: 'balance' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'analyse',
+      label: 'Analyse',
+      groups: [
+        {
+          title: 'Financial Calculators',
+          items: [
+            { label: 'All Calculators', desc: 'Complete financial planning toolkit', href: '../tools-directory/ToolsDirectory.html', icon: 'calculate' },
+            { label: 'True-Cost Calculator', desc: 'Hidden taxes, stamp duty & upkeep', href: '../tool-true-cost/ToolTrueCost.html', icon: 'receipt_long' },
+            { label: 'Rent vs Buy Calculator', desc: '10-year net-worth & opportunity cost', href: '../tool-rent-vs-buy/ToolRentVsBuy.html', icon: 'home_work' },
+            { label: 'SIP Planner', desc: 'Compounding & step-up projections', href: '../tool-sip/ToolSip.html', icon: 'savings' },
+            { label: 'Goal Planner', desc: 'Target corpus & inflation adjustment', href: '../tool-goal-planner/ToolGoalPlanner.html', icon: 'flag' },
+            { label: 'Life-Event Stress Test', desc: 'Emergency buffer & EMI resilience', href: '../tool-stress-test/ToolStressTest.html', icon: 'shield' }
+          ]
+        },
+        {
+          title: 'Allocation, Tax & Health',
+          items: [
+            { label: 'Multi-Asset Allocation Planner', desc: 'Balance risk across 7 asset classes', href: '../tool-allocation/ToolAllocation.html', icon: 'tune' },
+            { label: 'Crypto Risk Lab', desc: 'Drawdown & 30% VDA tax impact', href: '../tool-crypto-lab/ToolCryptoLab.html', icon: 'warning' },
+            { label: 'Tax Impact Simulator', desc: 'STCG, LTCG & indexation rules', href: '../tool-tax-simulator/ToolTaxSimulator.html', icon: 'account_balance' },
+            { label: 'Asset Health Score', desc: '0–850 educational readiness score', href: '../asset-health-score/AssetHealthScore.html', icon: 'health_and_safety' },
+            { label: 'Financial Reports', desc: 'Downloadable city & market reports', href: '../local-insights-dashboard/LocalInsightsDashboard.html', icon: 'description' }
+          ]
+        },
+        {
+          title: 'Market Intelligence',
+          items: [
+            { label: 'Local Asset Insights', desc: '5-city property, gold & yield data', href: '../local-insights-dashboard/LocalInsightsDashboard.html', icon: 'location_city' },
+            { label: 'City Comparison', desc: 'Side-by-side locality benchmarks', href: '../local-insights-compare/LocalInsightsCompare.html', icon: 'compare_arrows' },
+            { label: 'Live Market Data', desc: 'Source-attributed market feeds', href: '../live-market-data/LiveMarketData.html', icon: 'monitoring' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'evaluate',
+      label: 'Evaluate',
+      groups: [
+        {
+          title: 'Deal & Product Checks',
+          items: [
+            { label: 'Deal Check Copilot', desc: 'Structured deal intake & risk audit', href: '../deal-check-intake/DealCheckIntake.html', icon: 'fact_check' },
+            { label: 'Due Diligence Simulator', desc: 'Practise property & vehicle checks', href: '../due-diligence-simulator/DueDiligenceSimulator.html', icon: 'checklist' },
+            { label: 'Fund and Product Check', desc: 'Audit stocks, MFs & financial products', href: '../product-check-directory/ProductCheckDirectory.html', icon: 'search_check' },
+            { label: 'Stock Analysis', desc: 'Financial health & governance check', href: '../product-check-detail/ProductCheckDetail.html', icon: 'query_stats' },
+            { label: 'Mutual Fund Analysis', desc: 'Compare TER, overlap & rolling returns', href: '../product-check-compare/ProductCheckCompare.html', icon: 'compare' },
+            { label: 'Crypto Product Risk', desc: 'Liquidity, custody & regulatory risk', href: '../tool-crypto-lab/ToolCryptoLab.html', icon: 'security' }
+          ]
+        },
+        {
+          title: 'Purchase Journey',
+          items: [
+            { label: 'Shortlist', desc: 'Compare shortlisted assets & deals', href: '../purchase-journey/PurchaseJourney.html', icon: 'bookmark' },
+            { label: 'Verify', desc: 'Title, OC, EC & VIN task checklists', href: '../purchase-task-detail/PurchaseTaskDetail.html', icon: 'verified' },
+            { label: 'Negotiate', desc: 'Preparation & red-flag checklists', href: '../negotiation-scenarios/NegotiationScenarios.html', icon: 'handshake' },
+            { label: 'Finance', desc: 'Loan terms & EMI stress checks', href: '../purchase-journey/PurchaseJourney.html', icon: 'payments' },
+            { label: 'Register', desc: 'Stamp duty & registration readiness', href: '../purchase-journey/PurchaseJourney.html', icon: 'gavel' },
+            { label: 'Possession', desc: '3D walkthrough & handover inspection', href: '../ar-vr-walkthrough/ArVrWalkthrough.html', icon: 'view_in_ar' }
+          ]
+        },
+        {
+          title: 'Protection & Vault',
+          items: [
+            { label: 'Document Vault', desc: 'Encrypted deeds, NOCs & receipts', href: '../document-vault/DocumentVault.html', icon: 'folder_managed' },
+            { label: 'Scam and Red-Flag Radar', desc: 'Real-world fraud patterns & alerts', href: '../scam-radar-library/ScamRadarLibrary.html', icon: 'radar' },
+            { label: 'Regulatory Alerts', desc: 'RERA, RBI, SEBI & tax updates', href: '../regulatory-alerts/RegulatoryAlerts.html', icon: 'policy' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'ai',
+      label: 'AI Intelligence',
+      groups: [
+        {
+          title: 'AI Advisor & Trust',
+          items: [
+            { label: 'AI Advisor', desc: 'Grounded educational asset guidance', href: '../ai-advisor/AiAdvisor.html', icon: 'smart_toy' },
+            { label: 'Personalised AI Roadmap', desc: 'Adaptive 30/60/90-day milestones', href: '../onboarding-roadmap/OnboardingRoadmap.html', icon: 'auto_awesome' },
+            { label: 'Conversation History', desc: 'Saved Q&A threads & citations', href: '../ai-advisor/AiAdvisor.html', icon: 'forum' },
+            { label: 'Knowledge Graph', desc: 'Explore linked concepts & rules', href: '../ai-knowledge-graph/AiKnowledgeGraph.html', icon: 'hub' },
+            { label: 'Trust Layer and Source Verification', desc: 'Primary sources & freshness scores', href: '../regulatory-alerts/RegulatoryAlerts.html', icon: 'verified_user' }
+          ]
+        },
+        {
+          title: 'AI Coaches & Analysers',
+          items: [
+            { label: 'AI Negotiation Trainer', desc: 'Roleplay seller & dealer scenarios', href: '../negotiation-scenarios/NegotiationScenarios.html', icon: 'record_voice_over' },
+            { label: 'Behaviour Coach', desc: 'Bias patterns & reflection prompts', href: '../behaviour-coach-insights/BehaviourCoachInsights.html', icon: 'psychology_alt' },
+            { label: 'Adaptive Mastery', desc: 'Decision journal & habit tracking', href: '../behaviour-journal/BehaviourJournal.html', icon: 'edit_note' },
+            { label: 'AI Legal Document Analyser', desc: 'OCR clause & red-flag extraction', href: '../ai-legal-analyser/AiLegalAnalyser.html', icon: 'document_scanner' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'community',
+      label: 'Community',
+      groups: [
+        {
+          title: 'Discussions & Events',
+          items: [
+            { label: 'Community Feed', desc: 'Peer insights & asset discussions', href: '../community-forum/CommunityForum.html', icon: 'groups' },
+            { label: 'Discussion Forums', desc: 'Category threads by asset class', href: '../community-forum/CommunityForum.html', icon: 'chat' },
+            { label: 'Expert Answers', desc: 'Verified educator responses', href: '../community-forum/CommunityForum.html', icon: 'workspace_premium' },
+            { label: 'Webinars', desc: 'Live sessions & replay library', href: '../webinar-hub/WebinarHub.html', icon: 'video_camera_front' },
+            { label: 'Webinar Calendar', desc: 'Upcoming workshops & Q&A', href: '../webinar-hub/WebinarHub.html', icon: 'calendar_month' }
+          ]
+        },
+        {
+          title: 'Mentors, Cases & Family',
+          items: [
+            { label: 'Mentor Connect', desc: '1-on-1 educational mentor sessions', href: '../mentor-directory/MentorDirectory.html', icon: 'support_agent' },
+            { label: 'Mentor Directory', desc: 'Browse verified domain educators', href: '../mentor-directory/MentorDirectory.html', icon: 'badge' },
+            { label: 'Peer Case-Study Library', desc: 'Anonymised real-world deal stories', href: '../peer-case-studies/PeerCaseStudies.html', icon: 'library_books' },
+            { label: 'Family and Co-Buyer Mode', desc: 'Shared checklists & deal reviews', href: '../family-dashboard/FamilyDashboard.html', icon: 'family_restroom' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'achievements',
+      label: 'Achievements',
+      groups: [
+        {
+          title: 'Challenges & XP',
+          items: [
+            { label: 'Monthly Challenges', desc: 'Structured monthly learning sprints', href: '../challenges-hub/ChallengesHub.html', icon: 'emoji_events' },
+            { label: 'Daily Challenges', desc: 'Quick daily due-diligence drills', href: '../challenges-hub/ChallengesHub.html', icon: 'today' },
+            { label: 'Leaderboard', desc: 'Peer standing & streak rankings', href: '../challenges-hub/ChallengesHub.html', icon: 'leaderboard' },
+            { label: 'XP and Levels', desc: 'Track progress & level milestones', href: '../learn-progress/LearnProgress.html', icon: 'military_tech' },
+            { label: 'Badges and Achievements', desc: 'Earned mastery milestones', href: '../learn-progress/LearnProgress.html', icon: 'stars' }
+          ]
+        },
+        {
+          title: 'Certifications & Credentials',
+          items: [
+            { label: 'Certification Tracks', desc: '6 asset-class formal assessments', href: '../certifications-hub/CertificationsHub.html', icon: 'school' },
+            { label: 'My Certificates', desc: 'Issued diplomas & PDF previews', href: '../credential-passport/CredentialPassport.html', icon: 'card_membership' },
+            { label: 'Credential Passport', desc: 'QR codes & verification IDs', href: '../credential-passport/CredentialPassport.html', icon: 'qr_code_2' },
+            { label: 'Certificate Verification', desc: 'Public registry validity lookup', href: '../certificate-verification/CertificateVerification.html', icon: 'verified' }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'my-assets',
+      label: 'My Assets',
+      groups: [
+        {
+          title: 'Portfolio & Goals',
+          items: [
+            { label: 'Portfolio Overview', desc: 'Consolidated asset & readiness view', href: '../main-dashboard/MainDashboard.html', icon: 'pie_chart' },
+            { label: 'Asset Holdings', desc: 'Simulated & tracked asset positions', href: '../sandbox-overview/SandboxOverview.html', icon: 'inventory_2' },
+            { label: 'Financial Goals', desc: 'Milestone funding & timelines', href: '../tool-goal-planner/ToolGoalPlanner.html', icon: 'track_changes' },
+            { label: 'Saved Deals', desc: 'Bookmarked property & vehicle checks', href: '../deal-check-saved/DealCheckSaved.html', icon: 'bookmark_added' }
+          ]
+        },
+        {
+          title: 'Projects, Docs & Family',
+          items: [
+            { label: 'Purchase Projects', desc: 'Active 6-stage buying workflows', href: '../purchase-journey/PurchaseJourney.html', icon: 'assignment' },
+            { label: 'My Documents', desc: 'Secure vault & expiry reminders', href: '../document-vault/DocumentVault.html', icon: 'folder' },
+            { label: 'Transaction History', desc: 'Sandbox & checklist audit trail', href: '../sandbox-results/SandboxResults.html', icon: 'receipt' },
+            { label: 'Family Shared Assets', desc: 'Co-buyer permissions & shared records', href: '../family-shared-records/FamilySharedRecords.html', icon: 'group' }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function detectActiveCategory() {
+    const mount = document.getElementById('assetify-global-nav');
+    if (mount && mount.dataset.activeNav) return mount.dataset.activeNav;
+    const p = window.location.pathname.toLowerCase();
+    if (p.includes('main-dashboard') || p.includes('onboarding-roadmap')) return 'overview';
+    if (p.includes('learn-') || p.includes('voice-multilingual') || p.includes('offline-learning')) return 'learn';
+    if (p.includes('sandbox-')) return 'practise';
+    if (p.includes('tool-') || p.includes('tools-directory') || p.includes('asset-health-score') || p.includes('local-insights') || p.includes('live-market-data')) return 'analyse';
+    if (p.includes('deal-check') || p.includes('due-diligence') || p.includes('product-check') || p.includes('purchase-') || p.includes('document-vault') || p.includes('scam-') || p.includes('ar-vr-walkthrough') || p.includes('regulatory-')) return 'evaluate';
+    if (p.includes('ai-') || p.includes('negotiation-') || p.includes('behaviour-')) return 'ai';
+    if (p.includes('community-') || p.includes('webinar-') || p.includes('mentor-') || p.includes('peer-case-studies') || p.includes('family-')) return 'community';
+    if (p.includes('challenges-') || p.includes('certification') || p.includes('credential-passport')) return 'achievements';
+    if (p.includes('admin-')) return 'overview';
+    return 'overview';
+  }
+
+  function initGlobalNav() {
+    const mount = document.getElementById('assetify-global-nav');
+    if (!mount) return;
+    const activeCat = detectActiveCategory();
+    const primaryDesktop = NAV_DATA;
+    const tabletVisible = NAV_DATA.slice(0, 5);
+    const tabletOverflow = NAV_DATA.slice(5);
+
+    mount.innerHTML = `
+      <header id="assetify-navbar" class="sticky top-0 z-40 h-[76px] w-full bg-light-background/95 dark:bg-dark-surface/95 backdrop-blur-sm border-b border-light-border dark:border-dark-border text-light-on-background dark:text-dark-on-surface transition-colors duration-state-change">
+        <div class="w-full max-w-[1440px] mx-auto h-full px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-2">
+
+          <!-- LEFT: Logo & Mobile Menu Button -->
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button type="button" id="gnav-mobile-open" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+            </button>
+            <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-2 shrink-0">
+              <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md shrink-0">A</span>
+              <div class="flex flex-col leading-none">
+                <span class="font-headline text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface">ASSETIFY</span>
+                <span class="hidden 2xl:block font-label text-[10px] text-light-text-secondary dark:text-dark-text-secondary mt-0.5">The Art of Understanding Assets</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- CENTRE (Desktop >=1280px): All 9 Primary Navigation Items -->
+          <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-0 shrink-0">
+            ${primaryDesktop.map(cat => {
+              const isActive = cat.id === activeCat;
+              const cls = isActive
+                ? 'bg-light-primary text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container'
+                : 'text-light-on-background dark:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle';
+              return `
+                <button type="button" data-gnav-cat="${cat.id}" aria-expanded="false" class="gnav-trigger inline-flex items-center gap-0.5 px-1.5 py-1.5 rounded font-label text-[12px] font-medium whitespace-nowrap transition-colors duration-state-change cursor-pointer ${cls}">
+                  <span>${cat.label}</span>
+                  <span class="material-symbols-outlined text-[14px] opacity-75 gnav-chevron transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+                </button>
+              `;
+            }).join('')}
+          </nav>
+
+          <!-- CENTRE (Tablet 768px-1279px): Compact 5 items + More -->
+          <nav aria-label="Tablet primary navigation" class="hidden md:flex xl:hidden items-center gap-1 min-w-0">
+            ${tabletVisible.map(cat => {
+              const isActive = cat.id === activeCat;
+              const cls = isActive
+                ? 'bg-light-primary text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container'
+                : 'text-light-on-background dark:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle';
+              return `
+                <button type="button" data-gnav-cat="${cat.id}" aria-expanded="false" class="gnav-trigger inline-flex items-center gap-0.5 px-2 py-1.5 rounded font-label text-label-md whitespace-nowrap transition-colors duration-state-change cursor-pointer ${cls}">
+                  <span>${cat.label}</span>
+                  <span class="material-symbols-outlined text-[15px] opacity-75" aria-hidden="true">expand_more</span>
+                </button>
+              `;
+            }).join('')}
+            <div class="relative">
+              <button type="button" id="gnav-more-btn" aria-expanded="false" class="inline-flex items-center gap-0.5 px-2.5 py-1.5 rounded font-label text-label-md whitespace-nowrap bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle cursor-pointer">
+                <span>More</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="gnav-more-menu" hidden class="absolute right-0 top-full mt-2 w-56 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-lg p-gutter-xs z-50">
+                ${tabletOverflow.map(cat => `
+                  <button type="button" data-gnav-cat="${cat.id}" class="gnav-trigger w-full text-left flex items-center justify-between px-gutter-sm py-gutter-xs rounded font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle cursor-pointer">
+                    <span>${cat.label}</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </nav>
+
+          <!-- RIGHT: Search, Notifications, XP, Language, Theme, Profile -->
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" id="gnav-search-btn" aria-label="Global search" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle cursor-pointer">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">search</span>
+            </button>
+
+            <div class="relative">
+              <button type="button" id="gnav-notif-btn" aria-label="Notifications" aria-expanded="false" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle cursor-pointer">
+                <span class="material-symbols-outlined text-[17px]" aria-hidden="true">notifications</span>
+                <span class="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-terracotta" aria-hidden="true"></span>
+              </button>
+              <div id="gnav-notif-panel" hidden class="absolute right-0 top-full mt-2 w-80 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-lg p-gutter-md z-50 flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-xs">
+                  <span class="font-title text-title-sm">Notifications</span>
+                  <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">2 New</span>
+                </div>
+                <a href="../regulatory-alerts/RegulatoryAlerts.html" class="p-gutter-xs rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+                  <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">RBI Repo Rate &amp; Home Loan Update</p>
+                  <p class="font-body text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Updated 2h ago · Regulatory Feed</p>
+                </a>
+                <a href="../challenges-hub/ChallengesHub.html" class="p-gutter-xs rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+                  <p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Monthly Due Diligence Sprint</p>
+                  <p class="font-body text-label-sm text-light-text-secondary dark:text-dark-text-secondary">3 days left · +150 XP available</p>
+                </a>
+              </div>
+            </div>
+
+            <a href="../learn-progress/LearnProgress.html" class="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-subtle text-light-on-surface-subtle dark:bg-dark-surface-subtle dark:text-dark-on-surface-subtle border border-light-border dark:border-dark-border font-label text-[11px] tabular-nums whitespace-nowrap" title="XP and Level">
+              <span class="material-symbols-outlined text-[14px] text-brass" aria-hidden="true">military_tech</span>
+              <span>1,450 XP · Lv 6</span>
+            </a>
+
+            <div class="relative hidden sm:block">
+              <button type="button" id="gnav-lang-btn" aria-label="Select language" aria-expanded="false" class="inline-flex items-center gap-0.5 h-8 px-2 rounded bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border font-label text-label-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+                <span id="gnav-lang-label">EN</span>
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="gnav-lang-menu" hidden class="absolute right-0 top-full mt-2 w-32 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-lg p-1 z-50">
+                <button type="button" data-lang="EN" class="gnav-lang-opt w-full text-left px-2.5 py-1.5 rounded font-label text-label-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle cursor-pointer">English (EN)</button>
+                <button type="button" data-lang="HI" class="gnav-lang-opt w-full text-left px-2.5 py-1.5 rounded font-label text-label-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle cursor-pointer">हिन्दी (HI)</button>
+                <button type="button" data-lang="GU" class="gnav-lang-opt w-full text-left px-2.5 py-1.5 rounded font-label text-label-sm hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle cursor-pointer">ગુજરાતી (GU)</button>
+              </div>
+            </div>
+
+            <button type="button" id="gnav-theme-btn" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle cursor-pointer">
+              <span id="gnav-theme-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <div class="relative">
+              <button type="button" id="gnav-profile-btn" aria-label="User menu" aria-expanded="false" class="inline-flex items-center gap-1 pl-0.5 pr-1 py-0.5 rounded-full bg-light-surface dark:bg-dark-surface-subtle border border-light-border dark:border-dark-border cursor-pointer">
+                <img src="images/image_1.png" alt="Aarav Mehta" class="w-7 h-7 rounded-full object-cover" />
+                <span class="material-symbols-outlined text-[15px] text-light-text-secondary dark:text-dark-text-secondary hidden sm:inline" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="gnav-profile-menu" hidden class="absolute right-0 top-full mt-2 w-60 rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-lg p-gutter-xs z-50 flex flex-col gap-0.5">
+                <div class="px-gutter-sm py-gutter-xs border-b border-light-border dark:border-dark-border mb-1">
+                  <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Aarav Mehta</p>
+                  <p class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary">Bengaluru · Level 6 Learner</p>
+                </div>
+                <a href="../main-dashboard/MainDashboard.html" class="px-gutter-sm py-1.5 rounded font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Portfolio Overview</a>
+                <a href="../credential-passport/CredentialPassport.html" class="px-gutter-sm py-1.5 rounded font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Credential Passport</a>
+                <a href="../family-dashboard/FamilyDashboard.html" class="px-gutter-sm py-1.5 rounded font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Family &amp; Co-Buyer Mode</a>
+                <a href="../admin-console-dashboard/AdminConsoleDashboard.html" class="px-gutter-sm py-1.5 rounded font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Staff &amp; Admin Console</a>
+                <div class="border-t border-light-border dark:border-dark-border my-1"></div>
+                <a href="../login/Login.html" class="px-gutter-sm py-1.5 rounded font-label text-label-md text-light-danger dark:text-dark-danger hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">Sign Out</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MEGA MENU PANEL (Desktop & Tablet) -->
+        <div id="gnav-mega-panel" hidden class="absolute inset-x-0 top-[76px] z-40 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border shadow-xl">
+          <div id="gnav-mega-content" class="w-full max-w-[1440px] mx-auto px-gutter-lg py-gutter-lg"></div>
+        </div>
+      </header>
+
+      <!-- MOBILE FULL-HEIGHT DRAWER -->
+      <div id="gnav-mobile-drawer" hidden class="fixed inset-0 z-50 md:hidden flex">
+        <div id="gnav-mobile-backdrop" class="fixed inset-0 bg-black/40"></div>
+        <div class="relative w-full max-w-sm h-full bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background flex flex-col border-r border-light-border dark:border-dark-border overflow-y-auto">
+          <div class="h-[76px] px-gutter-md flex items-center justify-between border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface shrink-0">
+            <span class="font-headline text-title-md">ASSETIFY Navigation</span>
+            <button type="button" id="gnav-mobile-close" aria-label="Close navigation menu" class="w-9 h-9 rounded border border-light-border dark:border-dark-border flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            ${NAV_DATA.map(cat => `
+              <details class="rounded-md border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface" ${cat.id === activeCat ? 'open' : ''}>
+                <summary class="px-gutter-md py-gutter-sm font-title text-title-sm cursor-pointer flex items-center justify-between list-none">
+                  <span>${cat.label}</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+                </summary>
+                <div class="px-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm border-t border-light-border dark:border-dark-border pt-gutter-sm">
+                  ${cat.groups.map(g => `
+                    <div>
+                      <span class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">${g.title}</span>
+                      <div class="mt-1 flex flex-col gap-1">
+                        ${g.items.map(it => `
+                          <a href="${it.href}" class="flex items-center gap-gutter-sm px-2 py-1.5 rounded font-label text-label-md hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+                            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">${it.icon}</span>
+                            <span>${it.label}</span>
+                          </a>
+                        `).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </details>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOBAL SEARCH OVERLAY -->
+      <div id="gnav-search-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center pt-20 px-gutter-md bg-black/40">
+        <div class="w-full max-w-xl rounded-md bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title text-title-md">Quick Jump Across ASSETIFY</span>
+            <button type="button" id="gnav-search-close" aria-label="Close search" class="w-8 h-8 rounded border border-light-border dark:border-dark-border flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <input id="gnav-search-input" type="search" placeholder="Search modules, calculators, asset classes, or tools..." class="w-full px-3 py-2 rounded bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border font-body text-body-sm" />
+          <div id="gnav-search-results" class="flex flex-col gap-1 max-h-64 overflow-y-auto"></div>
+        </div>
+      </div>
+    `;
+
+    // Wire Mega-Menu
+    let openCatId = null;
+    const megaPanel = document.getElementById('gnav-mega-panel');
+    const megaContent = document.getElementById('gnav-mega-content');
+    const moreMenu = document.getElementById('gnav-more-menu');
+    const notifPanel = document.getElementById('gnav-notif-panel');
+    const langMenu = document.getElementById('gnav-lang-menu');
+    const profileMenu = document.getElementById('gnav-profile-menu');
+
+    function closeAllPopovers() {
+      megaPanel.hidden = true;
+      openCatId = null;
+      document.querySelectorAll('.gnav-trigger').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (moreMenu) moreMenu.hidden = true;
+      if (notifPanel) notifPanel.hidden = true;
+      if (langMenu) langMenu.hidden = true;
+      if (profileMenu) profileMenu.hidden = true;
+    }
+
+    function openMega(catId) {
+      if (openCatId === catId && !megaPanel.hidden) {
+        closeAllPopovers();
+        return;
+      }
+      const cat = NAV_DATA.find(c => c.id === catId);
+      if (!cat) return;
+      closeAllPopovers();
+      openCatId = catId;
+      document.querySelectorAll(`.gnav-trigger[data-gnav-cat="${catId}"]`).forEach(b => b.setAttribute('aria-expanded', 'true'));
+      const cols = cat.groups.length === 1 ? 'grid-cols-1 md:grid-cols-3' : cat.groups.length === 2 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 md:grid-cols-3';
+      megaContent.innerHTML = `
+        <div class="flex items-center justify-between mb-gutter-md pb-gutter-xs border-b border-light-border dark:border-dark-border">
+          <span class="font-headline text-title-md text-light-primary dark:text-dark-primary">${cat.label}</span>
+          <button type="button" id="gnav-mega-close" class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary hover:underline cursor-pointer">Close (Esc)</button>
+        </div>
+        <div class="grid ${cols} gap-gutter-lg">
+          ${cat.groups.map(g => `
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">${g.title}</span>
+              <div class="grid grid-cols-1 gap-1 mt-1">
+                ${g.items.map(it => `
+                  <a href="${it.href}" class="flex items-start gap-gutter-sm p-2 rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary mt-0.5 shrink-0" aria-hidden="true">${it.icon}</span>
+                    <div class="min-w-0">
+                      <div class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">${it.label}</div>
+                      <div class="font-body text-label-sm text-light-text-secondary dark:text-dark-text-secondary truncate">${it.desc}</div>
+                    </div>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      megaPanel.hidden = false;
+      document.getElementById('gnav-mega-close')?.addEventListener('click', closeAllPopovers);
+    }
+
+    document.querySelectorAll('.gnav-trigger').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openMega(btn.dataset.gnavCat);
+      });
+    });
+
+    document.getElementById('gnav-more-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasHidden = moreMenu.hidden;
+      closeAllPopovers();
+      moreMenu.hidden = !wasHidden;
+    });
+
+    document.getElementById('gnav-notif-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasHidden = notifPanel.hidden;
+      closeAllPopovers();
+      notifPanel.hidden = !wasHidden;
+    });
+
+    document.getElementById('gnav-lang-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasHidden = langMenu.hidden;
+      closeAllPopovers();
+      langMenu.hidden = !wasHidden;
+    });
+
+    document.querySelectorAll('.gnav-lang-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.getElementById('gnav-lang-label').textContent = opt.dataset.lang;
+        closeAllPopovers();
+      });
+    });
+
+    document.getElementById('gnav-profile-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasHidden = profileMenu.hidden;
+      closeAllPopovers();
+      profileMenu.hidden = !wasHidden;
+    });
+
+    document.getElementById('gnav-theme-btn')?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('gnav-theme-icon').textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    // Mobile Drawer
+    const mobileDrawer = document.getElementById('gnav-mobile-drawer');
+    document.getElementById('gnav-mobile-open')?.addEventListener('click', () => { mobileDrawer.hidden = false; });
+    document.getElementById('gnav-mobile-close')?.addEventListener('click', () => { mobileDrawer.hidden = true; });
+    document.getElementById('gnav-mobile-backdrop')?.addEventListener('click', () => { mobileDrawer.hidden = true; });
+
+    // Search Modal
+    const searchModal = document.getElementById('gnav-search-modal');
+    const searchInput = document.getElementById('gnav-search-input');
+    const searchResults = document.getElementById('gnav-search-results');
+    const allLinks = NAV_DATA.flatMap(c => c.groups.flatMap(g => g.items.map(i => ({ ...i, cat: c.label }))));
+
+    function renderSearch(q) {
+      const term = (q || '').toLowerCase().trim();
+      const matches = allLinks.filter(i => !term || i.label.toLowerCase().includes(term) || i.desc.toLowerCase().includes(term) || i.cat.toLowerCase().includes(term)).slice(0, 8);
+      searchResults.innerHTML = matches.map(m => `
+        <a href="${m.href}" class="flex items-center justify-between gap-2 px-3 py-2 rounded hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">${m.icon}</span>
+            <span class="font-label text-label-md truncate">${m.label}</span>
+          </div>
+          <span class="font-label text-label-sm text-light-text-secondary dark:text-dark-text-secondary shrink-0">${m.cat}</span>
+        </a>
+      `).join('');
+    }
+
+    document.getElementById('gnav-search-btn')?.addEventListener('click', () => {
+      closeAllPopovers();
+      searchModal.hidden = false;
+      renderSearch('');
+      searchInput.focus();
+    });
+    document.getElementById('gnav-search-close')?.addEventListener('click', () => { searchModal.hidden = true; });
+    searchInput?.addEventListener('input', () => renderSearch(searchInput.value));
+
+    document.addEventListener('click', (e) => {
+      if (!mount.contains(e.target)) closeAllPopovers();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllPopovers();
+        if (mobileDrawer) mobileDrawer.hidden = true;
+        if (searchModal) searchModal.hidden = true;
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGlobalNav);
+  } else {
+    initGlobalNav();
+  }
+})();
+</script>
+
+
+</body></html>

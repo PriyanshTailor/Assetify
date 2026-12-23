@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSETIFY — Features</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest': '#244638',
+        'sage': '#74866A',
+        'terracotta': '#B86F4B',
+        'brass': '#C49A58',
+        'sand': '#D7C6AA',
+        'mist-sage': '#DCE5D8',
+        'asset-real-estate': '#78865B',
+        'asset-automobiles': '#BC704A',
+        'asset-gold': '#B8944F',
+        'asset-luxury': '#9A806C',
+        'asset-stocks': '#397A59',
+        'asset-mutual-funds': '#839B83',
+        'asset-crypto': '#707E72',
+        'light-primary': '#244638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D8',
+        'light-on-primary-container': '#143629',
+        'light-secondary': '#74866A',
+        'light-on-secondary': '#0F1C0A',
+        'light-accent': '#B86F4B',
+        'light-on-accent': '#191919',
+        'light-background': '#F7F5EF',
+        'light-on-background': '#252D27',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252D27',
+        'light-surface-subtle': '#EEECE4',
+        'light-on-surface-subtle': '#252D27',
+        'light-text-secondary': '#6A6F67',
+        'light-border': '#DFE2D9',
+        'light-success': '#287A50',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B7791F',
+        'light-on-warning': '#1F1F1F',
+        'light-danger': '#B5473C',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#657B72',
+        'light-on-info': '#FFFFFF',
+        'light-xp': '#B18A43',
+        'light-on-xp': '#2A2A2A',
+        'dark-primary': '#75BE8C',
+        'dark-on-primary': '#002115',
+        'dark-primary-container': '#2B4D3F',
+        'dark-on-primary-container': '#C5EBD7',
+        'dark-secondary': '#9EB193',
+        'dark-on-secondary': '#101F0B',
+        'dark-accent': '#E99770',
+        'dark-on-accent': '#351000',
+        'dark-background': '#171D19',
+        'dark-on-background': '#F0F0E8',
+        'dark-surface': '#202923',
+        'dark-on-surface': '#F0F0E8',
+        'dark-surface-subtle': '#29352D',
+        'dark-on-surface-subtle': '#F0F0E8',
+        'dark-text-secondary': '#A8B2A7',
+        'dark-border': '#39463C',
+        'dark-success': '#75BE8C',
+        'dark-on-success': '#002115',
+        'dark-warning': '#E4B65C',
+        'dark-on-warning': '#281800',
+        'dark-danger': '#F08B7F',
+        'dark-on-danger': '#410002',
+        'dark-info': '#A0B9AA',
+        'dark-on-info': '#161D1A',
+        'dark-xp': '#D8B76C',
+        'dark-on-xp': '#281800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'kpi': ['"Manrope"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'kpi-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'editorial-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'editorial-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border dark:bg-dark-surface dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center font-headline text-title-md">A</span>
+          <span class="font-headline text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface">ASSETIFY</span>
+        </a>
+        <nav aria-label="Public navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../about/About.html" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary transition-colors">About</a>
+          <a href="../features/Features.html" class="font-label text-label-lg text-light-primary dark:text-dark-primary underline underline-offset-4">Features</a>
+          <a href="../asset-classes/AssetClasses.html" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary transition-colors">Asset Classes</a>
+          <a href="../pricing/Pricing.html" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary transition-colors">Pricing</a>
+          <a href="../certificate-verification/CertificateVerification.html" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary transition-colors">Verify Certificate</a>
+        </nav>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../login/Login.html" class="hidden sm:inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[40px] rounded text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle font-label text-label-lg">Log in</a>
+          <a href="../registration/Registration.html" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg">Start learning free</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin py-gutter-xl lg:py-section flex flex-col gap-gutter-xl">
+      <section class="max-w-3xl flex flex-col gap-gutter-md">
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary"><span class="w-2 h-2 rounded-full bg-terracotta"></span>Platform Capabilities</span>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-background dark:text-dark-on-background text-balance">
+          Every tool needed to learn, simulate, and verify.
+        </h1>
+        <p class="font-body text-body-lg text-light-text-secondary dark:text-dark-text-secondary">
+          Built around six interconnected engines that turn complex financial and legal concepts into practical decision habits.
+        </p>
+      </section>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">school</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Gamified Learning Studio</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Structured courses across 7 asset classes with spaced-repetition review queues, XP levels, and verifiable certificates.</p>
+        </article>
+
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-asset-stocks" aria-hidden="true">science</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Virtual Asset Sandbox</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Allocate virtual capital with hidden-date time travel, randomised market shocks, and luck-vs-skill attribution.</p>
+        </article>
+
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-terracotta" aria-hidden="true">fact_check</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Deal Check Copilot</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Upload property or automobile quotes to uncover hidden fees, fair-price bands, and Go / Wait / Walk Away readiness.</p>
+        </article>
+
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-asset-gold" aria-hidden="true">calculate</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">True-Cost Calculators</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Rent vs. Buy, Vehicle TCO, SIP step-up, Life-Event Stress Tests, and FY26 Tax Impact Simulators.</p>
+        </article>
+
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">psychology</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AI Advisor &amp; Behaviour Coach</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">RAG-cited explanations with confidence meters, knowledge graphs, and FOMO/overtrading behavioural nudges.</p>
+        </article>
+
+        <article class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-light-danger dark:text-dark-danger" aria-hidden="true">shield</span>
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Scam &amp; Red-Flag Radar</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">Community-verified scam patterns, regulatory law-change alerts, and AI legal clause extraction.</p>
+        </article>
+      </section>
+
+      <section class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+        <div class="lg:col-span-6">
+          <img src="images/image_1.png" alt="Modern forest-green grand tourer parked beside a warm stone pavilion" class="w-full h-64 lg:h-80 object-cover">
+        </div>
+        <div class="lg:col-span-6 p-gutter-xl flex flex-col gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary"><span class="w-2 h-2 rounded-full bg-asset-automobiles"></span>Spotlight · True-Cost Engine</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">See the 5-year cost behind every sticker price</h2>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary">
+            Whether comparing an EV against a hybrid or evaluating a pre-owned sedan, ASSETIFY models depreciation, insurance, financing interest, and opportunity cost side by side.
+          </p>
+          <div>
+            <a href="../registration/Registration.html" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-lg">Try True-Cost Engine</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-light-surface border-t border-light-border dark:bg-dark-surface dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+        <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ASSETIFY</span>
+          <p class="font-body text-body-md text-light-text-secondary dark:text-dark-text-secondary max-w-prose">The Art of Understanding Assets. Educational and decision-support platform only—no brokerage, no guaranteed returns.</p>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Platform</h3>
+          <a href="../about/About.html" class="font-body text-body-md text-light-text-secondary hover:underline">About</a>
+          <a href="../features/Features.html" class="font-body text-body-md text-light-text-secondary hover:underline">Features</a>
+          <a href="../pricing/Pricing.html" class="font-body text-body-md text-light-text-secondary hover:underline">Pricing</a>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Asset Classes</h3>
+          <a href="../asset-classes/AssetClasses.html" class="font-body text-body-md text-light-text-secondary hover:underline">All 7 Asset Classes</a>
+          <a href="../certificate-verification/CertificateVerification.html" class="font-body text-body-md text-light-text-secondary hover:underline">Verify Certificate</a>
+        </div>
+        <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <h3 class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Legal &amp; Trust</h3>
+          <a href="../terms/Terms.html" class="font-body text-body-md text-light-text-secondary hover:underline">Terms of Service</a>
+          <a href="../privacy/Privacy.html" class="font-body text-body-md text-light-text-secondary hover:underline">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

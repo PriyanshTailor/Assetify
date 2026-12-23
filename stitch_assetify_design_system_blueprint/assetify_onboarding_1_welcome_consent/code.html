@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSETIFY — Onboarding 1: Welcome &amp; Consent</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest': '#244638',
+        'sage': '#74866A',
+        'terracotta': '#B86F4B',
+        'brass': '#C49A58',
+        'sand': '#D7C6AA',
+        'mist-sage': '#DCE5D8',
+        'asset-real-estate': '#78865B',
+        'asset-automobiles': '#BC704A',
+        'asset-gold': '#B8944F',
+        'asset-luxury': '#9A806C',
+        'asset-stocks': '#397A59',
+        'asset-mutual-funds': '#839B83',
+        'asset-crypto': '#707E72',
+        'light-primary': '#244638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D8',
+        'light-on-primary-container': '#143629',
+        'light-secondary': '#74866A',
+        'light-on-secondary': '#0F1C0A',
+        'light-accent': '#B86F4B',
+        'light-on-accent': '#191919',
+        'light-background': '#F7F5EF',
+        'light-on-background': '#252D27',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252D27',
+        'light-surface-subtle': '#EEECE4',
+        'light-on-surface-subtle': '#252D27',
+        'light-text-secondary': '#6A6F67',
+        'light-border': '#DFE2D9',
+        'light-success': '#287A50',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B7791F',
+        'light-on-warning': '#1F1F1F',
+        'light-danger': '#B5473C',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#657B72',
+        'light-on-info': '#FFFFFF',
+        'light-xp': '#B18A43',
+        'light-on-xp': '#2A2A2A',
+        'dark-primary': '#75BE8C',
+        'dark-on-primary': '#002115',
+        'dark-primary-container': '#2B4D3F',
+        'dark-on-primary-container': '#C5EBD7',
+        'dark-secondary': '#9EB193',
+        'dark-on-secondary': '#101F0B',
+        'dark-accent': '#E99770',
+        'dark-on-accent': '#351000',
+        'dark-background': '#171D19',
+        'dark-on-background': '#F0F0E8',
+        'dark-surface': '#202923',
+        'dark-on-surface': '#F0F0E8',
+        'dark-surface-subtle': '#29352D',
+        'dark-on-surface-subtle': '#F0F0E8',
+        'dark-text-secondary': '#A8B2A7',
+        'dark-border': '#39463C',
+        'dark-success': '#75BE8C',
+        'dark-on-success': '#002115',
+        'dark-warning': '#E4B65C',
+        'dark-on-warning': '#281800',
+        'dark-danger': '#F08B7F',
+        'dark-on-danger': '#410002',
+        'dark-info': '#A0B9AA',
+        'dark-on-info': '#161D1A',
+        'dark-xp': '#D8B76C',
+        'dark-on-xp': '#281800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'kpi': ['"Manrope"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'kpi-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'editorial-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'editorial-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Onboarding Top Progress Bar -->
+    <header class="bg-light-surface border-b border-light-border dark:bg-dark-surface dark:border-dark-border">
+      <div class="max-w-3xl mx-auto px-gutter-md md:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">A</span>
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ASSETIFY</span>
+        </a>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-label text-label-md tabular-nums text-light-text-secondary">Step 1 of 6</span>
+          <div class="w-24 sm:w-32 h-1.5 rounded-full bg-light-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Onboarding progress">
+            <div class="h-full w-1/6 rounded-full bg-light-primary"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-2xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl flex flex-col justify-center gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+          <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+          Personalised Setup · ~2 minutes
+        </span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-background text-balance">
+          Let&#39;s tailor your learning studio
+        </h1>
+        <p class="font-body text-body-lg text-light-text-secondary text-pretty">
+          We ask a few gentle questions to curate courses, local examples, and a 30/60/90-day roadmap. This is never a loan check or investment risk-profiling form.
+        </p>
+      </div>
+
+      <!-- Privacy & Trust Notice -->
+      <section class="bg-light-surface border border-light-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-md">
+          <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_person</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-title text-title-md text-light-on-surface">Your privacy &amp; educational scope</h2>
+            <p class="font-body text-body-md text-light-text-secondary">
+              Your preferences stay private inside your ASSETIFY workspace. We never sell your profile to brokers, lenders, or property agents, and you can skip optional questions or change preferences anytime.
+            </p>
+          </div>
+        </div>
+
+        <div id="consent-error" hidden role="alert" class="p-gutter-sm rounded bg-light-danger text-light-on-danger font-label text-label-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+          <span>Please confirm the required educational scope consent to continue.</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-light-border">
+          <label class="flex items-center gap-gutter-md p-gutter-md rounded border border-light-border bg-light-background cursor-pointer">
+            <input id="consent-required" type="checkbox" checked class="w-4 h-4 rounded border-light-border text-light-primary focus:ring-light-primary shrink-0">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-light-on-background">I understand ASSETIFY is for education &amp; decision support (Required)</span>
+              <span class="font-body text-body-md text-light-text-secondary">Accepts <a href="../terms/Terms.html" class="text-light-primary underline">Terms</a> and <a href="../privacy/Privacy.html" class="text-light-primary underline">Privacy Policy</a>.</span>
+            </div>
+          </label>
+
+          <label class="flex items-center gap-gutter-md p-gutter-md rounded border border-light-border bg-light-surface cursor-pointer">
+            <input id="consent-ai" type="checkbox" checked class="w-4 h-4 rounded border-light-border text-light-primary focus:ring-light-primary shrink-0">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-light-on-surface">Allow AI Advisor to personalise my 30/60/90-day roadmap (Optional)</span>
+              <span class="font-body text-body-md text-light-text-secondary">Uses your selected asset interests and city to suggest relevant checklists.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-between gap-gutter-md pt-gutter-sm">
+        <a href="../landing/Landing.html" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">Back</a>
+        <a id="step1-next" href="../onboarding-language-city/OnboardingLanguageCity.html" class="inline-flex items-center justify-center shrink-0 gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary text-light-on-primary hover:opacity-90 font-label text-label-lg">
+          <span>Continue</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </main>
+
+    <footer class="max-w-3xl w-full mx-auto px-gutter-md py-gutter-md text-center">
+      <p class="font-label text-label-sm text-light-text-secondary">You can update privacy &amp; consent settings anytime in Account Settings.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const req = document.getElementById('consent-required');
+      const err = document.getElementById('consent-error');
+      const next = document.getElementById('step1-next');
+      if (req && err && next) {
+        next.addEventListener('click', function (e) {
+          if (!req.checked) {
+            e.preventDefault();
+            err.removeAttribute('hidden');
+          } else {
+            err.setAttribute('hidden', '');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

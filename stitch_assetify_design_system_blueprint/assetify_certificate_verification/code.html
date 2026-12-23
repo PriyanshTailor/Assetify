@@ -1,0 +1,239 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASSETIFY — Public Certificate Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest': '#244638',
+        'sage': '#74866A',
+        'terracotta': '#B86F4B',
+        'brass': '#C49A58',
+        'sand': '#D7C6AA',
+        'mist-sage': '#DCE5D8',
+        'asset-real-estate': '#78865B',
+        'asset-automobiles': '#BC704A',
+        'asset-gold': '#B8944F',
+        'asset-luxury': '#9A806C',
+        'asset-stocks': '#397A59',
+        'asset-mutual-funds': '#839B83',
+        'asset-crypto': '#707E72',
+        'light-primary': '#244638',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D8',
+        'light-on-primary-container': '#143629',
+        'light-secondary': '#74866A',
+        'light-on-secondary': '#0F1C0A',
+        'light-accent': '#B86F4B',
+        'light-on-accent': '#191919',
+        'light-background': '#F7F5EF',
+        'light-on-background': '#252D27',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#252D27',
+        'light-surface-subtle': '#EEECE4',
+        'light-on-surface-subtle': '#252D27',
+        'light-text-secondary': '#6A6F67',
+        'light-border': '#DFE2D9',
+        'light-success': '#287A50',
+        'light-on-success': '#FFFFFF',
+        'light-warning': '#B7791F',
+        'light-on-warning': '#1F1F1F',
+        'light-danger': '#B5473C',
+        'light-on-danger': '#FFFFFF',
+        'light-info': '#657B72',
+        'light-on-info': '#FFFFFF',
+        'light-xp': '#B18A43',
+        'light-on-xp': '#2A2A2A',
+        'dark-primary': '#75BE8C',
+        'dark-on-primary': '#002115',
+        'dark-primary-container': '#2B4D3F',
+        'dark-on-primary-container': '#C5EBD7',
+        'dark-secondary': '#9EB193',
+        'dark-on-secondary': '#101F0B',
+        'dark-accent': '#E99770',
+        'dark-on-accent': '#351000',
+        'dark-background': '#171D19',
+        'dark-on-background': '#F0F0E8',
+        'dark-surface': '#202923',
+        'dark-on-surface': '#F0F0E8',
+        'dark-surface-subtle': '#29352D',
+        'dark-on-surface-subtle': '#F0F0E8',
+        'dark-text-secondary': '#A8B2A7',
+        'dark-border': '#39463C',
+        'dark-success': '#75BE8C',
+        'dark-on-success': '#002115',
+        'dark-warning': '#E4B65C',
+        'dark-on-warning': '#281800',
+        'dark-danger': '#F08B7F',
+        'dark-on-danger': '#410002',
+        'dark-info': '#A0B9AA',
+        'dark-on-info': '#161D1A',
+        'dark-xp': '#D8B76C',
+        'dark-on-xp': '#281800',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+        'sidebar': '248px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'kpi': ['"Manrope"', 'sans-serif'],
+        'editorial': ['"Playfair Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '600' }],
+        'kpi-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-md': ['24px', { lineHeight: '30px', fontWeight: '600' }],
+        'editorial-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'editorial-lg-mobile': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border dark:bg-dark-surface dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing/Landing.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">A</span>
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">ASSETIFY</span>
+        </a>
+        <nav aria-label="Public navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../about/About.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">About</a>
+          <a href="../features/Features.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">Features</a>
+          <a href="../asset-classes/AssetClasses.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">Asset Classes</a>
+          <a href="../pricing/Pricing.html" class="font-label text-label-lg text-light-on-surface hover:text-light-primary">Pricing</a>
+          <a href="../certificate-verification/CertificateVerification.html" class="font-label text-label-lg text-light-primary underline underline-offset-4">Verify Certificate</a>
+        </nav>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../login/Login.html" class="hidden sm:inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[40px] rounded text-light-on-surface hover:bg-light-surface-subtle font-label text-label-lg">Log in</a>
+          <a href="../registration/Registration.html" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary font-label text-label-lg">Start learning free</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-md md:px-gutter-lg py-gutter-xl lg:py-section flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary dark:text-dark-primary"><span class="w-2 h-2 rounded-full bg-brass"></span>Credential Passport</span>
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-background dark:text-dark-on-background">Verify a Certificate</h1>
+        <p class="font-body text-body-md text-light-text-secondary">Enter an ASSETIFY Credential ID to confirm authenticity and completion status.</p>
+      </div>
+
+      <form id="cert-form" class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col sm:flex-row gap-gutter-sm">
+        <label for="cert-id" class="sr-only">Credential ID</label>
+        <input id="cert-id" type="text" value="AST-2026-RE-0492" placeholder="e.g. AST-2026-RE-0492" class="flex-1 rounded border border-light-border bg-light-background px-gutter-md py-gutter-sm font-body text-body-md tabular-nums text-light-on-background focus:border-light-primary focus:ring-light-primary">
+        <button type="submit" class="inline-flex items-center justify-center shrink-0 px-gutter-lg py-gutter-sm min-h-[40px] rounded bg-light-primary text-light-on-primary hover:opacity-90 font-label text-label-lg cursor-pointer">Verify credential</button>
+      </form>
+
+      <!-- Verified State -->
+      <article id="cert-valid" class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-success text-light-on-success font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+            <span>Verified · Active</span>
+          </span>
+          <span class="font-label text-label-sm tabular-nums text-light-text-secondary">ID: AST-2026-RE-0492</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface">Real Estate Due Diligence &amp; RERA Mastery</h2>
+          <p class="font-body text-body-md text-light-text-secondary">Issued to <strong class="text-light-on-surface">Aarav Mehta</strong> on <span class="tabular-nums">12 Dec 2026</span> · Assessment Score: <span class="tabular-nums">94%</span></p>
+        </div>
+      </article>
+
+      <!-- Empty / Not Found State -->
+      <article id="cert-empty" hidden class="bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border rounded-md p-gutter-lg flex flex-col gap-gutter-xs">
+        <h2 class="font-title text-title-md text-light-on-surface">No matching credential found</h2>
+        <p class="font-body text-body-md text-light-text-secondary">Check the Credential ID format (for example, AST-2026-RE-0492) and try again.</p>
+      </article>
+    </main>
+
+    <footer class="bg-light-surface border-t border-light-border dark:bg-dark-surface dark:border-dark-border">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm text-light-text-secondary">ASSETIFY — The Art of Understanding Assets</span>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../terms/Terms.html" class="font-label text-label-sm text-light-text-secondary hover:underline">Terms</a>
+          <a href="../privacy/Privacy.html" class="font-label text-label-sm text-light-text-secondary hover:underline">Privacy</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const form = document.getElementById('cert-form');
+      const input = document.getElementById('cert-id');
+      const valid = document.getElementById('cert-valid');
+      const empty = document.getElementById('cert-empty');
+      if (form && input && valid && empty) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (input.value.trim().toUpperCase() === 'AST-2026-RE-0492') {
+            valid.removeAttribute('hidden'); empty.setAttribute('hidden', '');
+          } else {
+            empty.removeAttribute('hidden'); valid.setAttribute('hidden', '');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

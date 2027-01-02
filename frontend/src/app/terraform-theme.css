@@ -1,0 +1,695 @@
+/* TERRAFORM Modern Visual Identity & Atmospheric Surfaces
+ * Preserves brand palette: Forest #244638, Sage #74866A, Terracotta #B86F4B,
+ * Brass #C49A58, Sand #D7C6AA, Mist Sage #DCE5D8
+ */
+
+/* --- Base Readability & Hierarchy Polish (for 20–30 yrs, beginners & older users) --- */
+:root {
+  --base-font-size: 16px;
+}
+
+html {
+  font-size: var(--base-font-size, 16px);
+}
+
+html[data-font-size="small"] { font-size: 15px; }
+html[data-font-size="standard"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 18px; }
+html[data-font-size="xlarge"] { font-size: 20px; }
+
+html,
+body {
+  overflow-x: clip;
+  overflow-y: auto;
+  height: auto;
+  min-height: 100dvh;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(
+      900px 420px at 8% -4%,
+      color-mix(in srgb, var(--brand-mist-sage) 42%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      760px 380px at 94% 2%,
+      color-mix(in srgb, var(--brand-sand) 32%, transparent),
+      transparent 68%
+    );
+  background-attachment: fixed;
+}
+
+:root[data-theme="dark"] body {
+  background-image:
+    radial-gradient(
+      900px 420px at 8% -4%,
+      color-mix(in srgb, var(--brand-forest) 55%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      720px 360px at 94% 4%,
+      color-mix(in srgb, var(--brand-terracotta) 14%, transparent),
+      transparent 68%
+    );
+}
+
+/* Enforce readable minimum font sizes on auth/public micro-copy */
+.auth-editorial-kicker,
+.auth-eyebrow,
+.auth-field > label,
+.auth-field-hint,
+.auth-field-error,
+.auth-consents > label,
+.auth-security-note,
+.auth-site-footer,
+.public-sign-in {
+  font-size: max(12px, 0.78rem) !important;
+}
+
+/* --- Ambient SVG & Floating Geometry Backdrop --- */
+.tf-backdrop {
+  position: absolute;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tf-motif {
+  position: absolute;
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(460px, 58%);
+  height: auto;
+  color: #f5f4ee;
+  opacity: 0.92;
+}
+
+.tf-backdrop-auth .tf-motif {
+  color: var(--brand-forest);
+  width: min(440px, 85%);
+  top: 54%;
+  right: -32px;
+  opacity: 0.85;
+}
+
+:root[data-theme="dark"] .tf-backdrop-auth .tf-motif {
+  color: var(--brand-mist-sage);
+}
+
+.tf-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  opacity: 0.36;
+}
+
+.tf-orb-forest {
+  width: 240px;
+  height: 240px;
+  top: -90px;
+  left: -60px;
+  background: var(--brand-sage);
+}
+
+.tf-orb-brass {
+  width: 190px;
+  height: 190px;
+  bottom: -80px;
+  right: 12%;
+  background: var(--brand-brass);
+  opacity: 0.28;
+}
+
+.tf-orb-terracotta {
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  right: -40px;
+  background: var(--brand-terracotta);
+  opacity: 0.24;
+}
+
+@keyframes tfFloatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes tfFloatMid {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(6px); }
+}
+
+@keyframes tfFloatFast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.tf-float-slow { animation: tfFloatSlow 8s ease-in-out infinite; }
+.tf-float-mid { animation: tfFloatMid 6.5s ease-in-out infinite; }
+.tf-float-fast { animation: tfFloatFast 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-float-slow,
+  .tf-float-mid,
+  .tf-float-fast {
+    animation: none !important;
+  }
+}
+
+/* --- Rich Layered Forest Heroes --- */
+.dash-hero,
+.learning-hero,
+.calc-directory-hero,
+.deal-home-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid color-mix(in srgb, var(--brand-brass) 28%, transparent) !important;
+  background: linear-gradient(
+    132deg,
+    #1c382c 0%,
+    var(--brand-forest) 52%,
+    #355b48 100%
+  ) !important;
+  color: #f5f4ee !important;
+  box-shadow:
+    0 18px 44px color-mix(in srgb, var(--brand-forest) 18%, transparent),
+    0 2px 6px color-mix(in srgb, var(--brand-forest) 10%, transparent) !important;
+}
+
+.dash-hero > *:not(.tf-backdrop),
+.learning-hero > *:not(.tf-backdrop),
+.calc-directory-hero > *:not(.tf-backdrop),
+.deal-home-hero > *:not(.tf-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+.dash-hero .dash-eyebrow,
+.learning-hero .learning-eyebrow,
+.calc-directory-hero .calc-eyebrow,
+.deal-home-hero .deal-eyebrow {
+  color: var(--brand-sand) !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+
+.dash-hero h2,
+.learning-hero h1,
+.learning-hero h2,
+.calc-directory-hero h1,
+.deal-home-hero h1 {
+  color: #ffffff !important;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  letter-spacing: -0.025em;
+}
+
+.dash-hero p,
+.learning-hero p,
+.calc-directory-hero p,
+.deal-home-hero p {
+  color: #d6e0d5 !important;
+}
+
+.dash-hero .ui-button-primary,
+.learning-hero .ui-button-primary,
+.deal-home-hero .ui-button-primary {
+  background: var(--brand-brass) !important;
+  color: #19241d !important;
+  border-color: transparent !important;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgb(196 154 88 / 28%);
+}
+
+.dash-hero .ui-button-primary:hover,
+.learning-hero .ui-button-primary:hover,
+.deal-home-hero .ui-button-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.dash-hero .dash-quiet-link,
+.learning-hero .learning-text-link {
+  color: #f0ece1 !important;
+  font-weight: 600;
+}
+
+.dash-hero .dash-goal-note {
+  background: rgb(255 255 255 / 9%) !important;
+  border: 1px solid rgb(215 198 170 / 28%) !important;
+  backdrop-filter: blur(10px);
+  color: #f7f5ef !important;
+}
+
+.dash-hero .dash-goal-note small {
+  color: var(--brand-sand) !important;
+}
+
+.dash-hero .dash-goal-note em {
+  color: #dce5d8 !important;
+}
+
+.dash-hero .dash-sample-pill,
+.learning-hero .learning-sample-label {
+  background: rgb(196 154 88 / 20%) !important;
+  color: #f6e7c4 !important;
+  border: 1px solid rgb(196 154 88 / 45%) !important;
+}
+
+/* --- Dashboard Launchpad Quick-Action Cards --- */
+.tf-launchpad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .tf-launchpad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .tf-launchpad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tf-launch-card {
+  position: relative;
+  display: grid;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tf-launch-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  opacity: 0.9;
+}
+
+.tf-launch-card.tone-forest::before { background: var(--brand-forest); }
+.tf-launch-card.tone-brass::before { background: var(--brand-brass); }
+.tf-launch-card.tone-terracotta::before { background: var(--brand-terracotta); }
+.tf-launch-card.tone-sage::before { background: var(--brand-sage); }
+
+.tf-launch-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--brand-sage) 55%, var(--border));
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--brand-forest) 12%, transparent);
+}
+
+.tf-launch-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.tf-launch-card.tone-forest .tf-launch-icon {
+  background: color-mix(in srgb, var(--brand-mist-sage) 80%, transparent);
+  color: var(--brand-forest);
+}
+.tf-launch-card.tone-brass .tf-launch-icon {
+  background: color-mix(in srgb, var(--brand-brass) 22%, transparent);
+  color: var(--brass-ink);
+}
+.tf-launch-card.tone-terracotta .tf-launch-icon {
+  background: color-mix(in srgb, var(--brand-terracotta) 18%, transparent);
+  color: var(--terracotta-ink);
+}
+.tf-launch-card.tone-sage .tf-launch-icon {
+  background: color-mix(in srgb, var(--brand-sage) 20%, transparent);
+  color: var(--sage-ink);
+}
+
+:root[data-theme="dark"] .tf-launch-card.tone-forest .tf-launch-icon {
+  background: color-mix(in srgb, var(--brand-forest) 75%, transparent);
+  color: var(--brand-mist-sage);
+}
+
+.tf-launch-card small {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tf-launch-card strong {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tf-launch-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.tf-launch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+:root[data-theme="dark"] .tf-launch-link {
+  color: var(--brand-sand);
+}
+
+/* --- Elevated Panel & Card Polish --- */
+.dash-panel,
+.calc-directory-card,
+.learning-shortcut,
+.sandbox-panel,
+.sandbox-stat-card {
+  border-radius: var(--radius-md);
+  transition:
+    transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.calc-directory-card:hover,
+.learning-shortcut:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-brass) 45%, var(--border));
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--brand-forest) 10%, transparent);
+}
+
+/* --- Auth Shell Atmospheric Layer --- */
+.auth-site {
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-editorial {
+  position: relative;
+}
+
+.auth-card {
+  border-radius: var(--radius-lg) !important;
+  box-shadow:
+    0 20px 50px color-mix(in srgb, var(--brand-forest) 10%, transparent),
+    0 2px 8px color-mix(in srgb, var(--brand-forest) 5%, transparent) !important;
+}
+
+.auth-site-header,
+.auth-site-grid,
+.auth-site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Subtle Asset Class Tag Energy --- */
+.dash-asset-item {
+  border-radius: var(--radius-sm);
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.dash-asset-item:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--brand-forest) 35%, var(--border));
+  background: color-mix(in srgb, var(--brand-mist-sage) 35%, var(--surface));
+}
+
+
+/* --- Custom 7 Asset-Class Geometric Graphics --- */
+.tf-asset-graphic {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dash-asset-item:hover .tf-asset-graphic {
+  transform: scale(1.06);
+}
+
+/* --- GPU-Composited Animated Progress Bar --- */
+.tf-progress-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.tf-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand-forest), var(--brand-sage));
+  transform-origin: left center;
+}
+
+:root[data-theme="dark"] .tf-progress-fill {
+  background: linear-gradient(90deg, var(--brand-sage), var(--brand-brass));
+}
+
+/* --- Mobile & Low-Power Device Simplification --- */
+@media (max-width: 640px) {
+  .tf-orb {
+    filter: blur(28px);
+    opacity: 0.22;
+  }
+  .tf-float-slow,
+  .tf-float-mid,
+  .tf-float-fast {
+    animation: none;
+  }
+  .tf-motif {
+    width: 72%;
+    opacity: 0.55;
+  }
+}
+
+
+/* --- Reusable Compact Skeleton Loaders --- */
+.tf-skeleton-wrap {
+  display: grid;
+  gap: 1rem;
+}
+
+.tf-skeleton-hero {
+  height: 180px;
+  border-radius: var(--radius-lg);
+}
+
+.tf-skeleton-title {
+  height: 44px;
+  width: min(340px, 70%);
+  border-radius: var(--radius-sm);
+}
+
+.tf-skeleton-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tf-skeleton-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tf-skeleton-card {
+  height: 132px;
+  border-radius: var(--radius-md);
+}
+
+.tf-skeleton-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1rem;
+}
+
+.tf-skeleton-panel {
+  height: 220px;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1024px) {
+  .tf-skeleton-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tf-skeleton-grid-3,
+  .tf-skeleton-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .tf-skeleton-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* --- Split Primary Nav (Direct Link + Dropdown Trigger) --- */
+.topnav-split {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topnav-split:hover {
+  background: var(--surface-subtle);
+}
+
+.topnav-split:active {
+  transform: scale(0.98);
+}
+
+.topnav-split.is-active {
+  background: color-mix(in srgb, var(--primary-container) 72%, transparent);
+  border-color: color-mix(in srgb, var(--brand-sage) 28%, transparent);
+}
+
+:root[data-theme="dark"] .topnav-split.is-active {
+  background: color-mix(in srgb, var(--primary-container) 90%, transparent);
+}
+
+.topnav-split-link {
+  padding-right: 0.25rem !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.topnav-split-toggle {
+  display: inline-grid;
+  place-items: center;
+  height: 38px;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.topnav-split-toggle:hover {
+  color: var(--text);
+}
+
+.topnav-split-toggle[aria-expanded="true"] .topnav-chevron {
+  transform: rotate(180deg);
+}
+
+/* --- Centered, Balanced Account Settings & Auth Page Polish --- */
+.auth-account-page {
+  width: min(960px, 100%) !important;
+  margin: 0 auto !important;
+  padding: 0.5rem 0 3rem !important;
+}
+
+.auth-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.auth-trust-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.auth-trust-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-forest) 6%, transparent);
+}
+
+.auth-trust-pills svg {
+  color: var(--brand-terracotta);
+}
+
+.auth-visual-preview {
+  margin-top: 1.75rem;
+  max-width: 440px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 24px 48px color-mix(in srgb, var(--brand-forest) 14%, transparent),
+    0 4px 12px color-mix(in srgb, var(--brand-forest) 8%, transparent);
+}
+
+.auth-visual-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .auth-visual-preview {
+    display: none;
+  }
+}
+
+/* Ensure crisp, generous text in LanguagePicker everywhere */
+.language-picker select {
+  min-height: 36px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}

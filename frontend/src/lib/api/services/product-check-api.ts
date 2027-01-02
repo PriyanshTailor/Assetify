@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const productCheckApi = createApiService({ search: proposed("GET", "published facts only", ["financial_products", "data_sources"]), history: proposed("GET", "published facts only", ["product_nav_history", "market_feed_snapshots"]), compare: proposed("POST", "authenticated user", ["product_comparisons", "financial_products"]) });

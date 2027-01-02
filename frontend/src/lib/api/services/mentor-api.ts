@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const mentorApi = createApiService({ directory: proposed("GET", "active verified profiles", ["mentors"]), slots: proposed("GET", "active mentor availability", ["mentor_availability_slots"]), reserve: proposed("POST", "authenticated learner; atomic unique slot reservation", ["mentor_availability_slots", "mentor_bookings"]), bookings: proposed("GET", "booking participant only", ["mentor_bookings"]) });

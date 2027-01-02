@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const learningApi = createApiService({ catalogue: proposed("GET", "published content only", ["courses", "lessons", "asset_classes"]), enrollment: proposed("POST", "self only", ["enrollments"]), progress: proposed("PATCH", "self only", ["lesson_progress", "enrollments"]), quizSubmit: proposed("POST", "self only; backend evaluation", ["quizzes", "quiz_attempts", "xp_ledger"]) });

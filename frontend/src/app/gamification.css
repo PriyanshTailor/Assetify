@@ -1,0 +1,513 @@
+.gamification-page {
+  display: grid;
+  gap: 24px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0 42px;
+  color: var(--text);
+}
+.gamification-provenance,
+.gamification-source-note {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.gamification-source-note {
+  padding: 12px 2px 0;
+}
+.gamification-source-note a,
+.gamification-note a {
+  color: var(--primary);
+  font-weight: 650;
+  text-underline-offset: 3px;
+}
+.gamification-grid {
+  display: grid;
+  gap: 16px;
+}
+.gamification-summary-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.gamification-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card, 18px);
+  background: var(--surface);
+  box-shadow: var(--shadow-card, 0 8px 28px rgb(36 70 56 / 5%));
+}
+.gamification-panel p {
+  color: var(--text-secondary);
+}
+.gamification-xp-card {
+  background: linear-gradient(
+    145deg,
+    var(--surface),
+    color-mix(in srgb, var(--brand-brass) 8%, var(--surface))
+  );
+}
+.gamification-card-top,
+.gamification-section-heading,
+.gamification-meter-caption,
+.gamification-challenge-card-top,
+.gamification-review-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gamification-card-top {
+  justify-content: flex-start;
+}
+.gamification-eyebrow {
+  margin: 0 0 5px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.gamification-icon {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+}
+.gamification-icon.brass {
+  color: var(--brass-ink);
+  background: color-mix(in srgb, var(--brand-brass) 20%, var(--surface));
+}
+.gamification-icon.sage {
+  color: var(--brand-forest);
+  background: var(--brand-mist-sage);
+}
+.gamification-icon.forest {
+  color: var(--surface);
+  background: var(--brand-forest);
+}
+.gamification-number {
+  display: block;
+  margin-top: 17px;
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.gamification-unit {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  color: var(--text-secondary);
+}
+.gamification-panel > p {
+  margin: 9px 0 16px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.gamification-meter {
+  overflow: hidden;
+  height: 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand-sage) 17%, var(--surface-subtle));
+}
+.gamification-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand-sage);
+  transition: width 220ms ease;
+}
+.gamification-xp-card .gamification-meter > span {
+  background: var(--brand-brass);
+}
+.gamification-meter-caption {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.gamification-small {
+  margin: 9px 0 0 !important;
+  font-size: 0.75rem !important;
+}
+.gamification-freeze {
+  display: grid;
+  gap: 10px;
+  padding-top: 3px;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.gamification-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+}
+.gamification-button {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 9px 14px;
+  border: 1px solid var(--brand-forest);
+  border-radius: 10px;
+  background: var(--brand-forest);
+  color: var(--color-white);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    background 140ms ease;
+}
+.gamification-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--brand-forest) 84%, var(--color-black));
+}
+.gamification-button:focus-visible,
+.gamification-inline-link:focus-visible,
+.gamification-source-note a:focus-visible {
+  outline: 3px solid var(--brand-brass);
+  outline-offset: 3px;
+}
+.gamification-button:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.gamification-button-secondary {
+  min-height: 34px;
+  padding: 7px 11px;
+  color: var(--brand-forest);
+  background: transparent;
+}
+.gamification-button-secondary:hover:not(:disabled) {
+  color: var(--surface);
+}
+.gamification-action-message {
+  flex-basis: 100%;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.gamification-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brand-forest);
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.gamification-section {
+  display: grid;
+  gap: 18px;
+}
+.gamification-section-heading h2,
+.gamification-challenge-intro h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+.gamification-section-heading > svg {
+  color: var(--brand-sage);
+}
+.gamification-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.gamification-badge {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-subtle);
+}
+.gamification-badge.is-locked {
+  opacity: 0.65;
+}
+.gamification-badge.is-earned {
+  border-color: color-mix(in srgb, var(--brand-brass) 45%, var(--border));
+  background: color-mix(in srgb, var(--brand-brass) 7%, var(--surface));
+}
+.gamification-badge h3,
+.gamification-challenge-card h3,
+.gamification-review-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+}
+.gamification-badge p,
+.gamification-challenge-card > p,
+.gamification-review-card > p {
+  margin: 5px 0;
+  font-size: 0.81rem;
+  line-height: 1.5;
+}
+.gamification-badge-status {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.gamification-mastery-list {
+  display: grid;
+}
+.gamification-mastery-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 1.1fr) minmax(100px, 1.4fr) 42px minmax(
+      130px,
+      0.8fr
+    );
+  align-items: center;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border);
+}
+.gamification-mastery-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  font-size: 0.82rem;
+}
+.gamification-status {
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.status-mastered,
+.status-on_track {
+  color: var(--brand-forest);
+  background: var(--brand-mist-sage);
+}
+.status-needs_review,
+.status-weak {
+  color: var(--terracotta-ink);
+  background: color-mix(in srgb, var(--brand-terracotta) 13%, var(--surface));
+}
+.gamification-weak-label,
+.gamification-review-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--terracotta-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.gamification-mastery-pct,
+.gamification-review-date {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.gamification-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 30px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.gamification-empty h2 {
+  margin: 0;
+  color: var(--text);
+  font: 700 1rem var(--font-heading);
+}
+.gamification-empty p {
+  max-width: 430px;
+  margin: 0;
+  font-size: 0.86rem;
+}
+.gamification-empty a {
+  color: var(--brand-forest);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.gamification-note {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  font-size: 0.82rem;
+}
+.gamification-challenge-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 21px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--brand-mist-sage) 30%, var(--surface));
+}
+.gamification-challenge-intro p:last-child {
+  max-width: 700px;
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.gamification-challenge-grid,
+.gamification-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.gamification-challenge-card,
+.gamification-review-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.gamification-challenge-card > p,
+.gamification-review-card > p {
+  margin: -7px 0 0;
+}
+.gamification-cadence,
+.gamification-complete,
+.gamification-reward-row span,
+.gamification-review-scheduled {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.gamification-complete {
+  color: var(--brand-forest);
+}
+.gamification-challenge-milestone {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.gamification-challenge-milestone strong {
+  color: var(--text);
+  white-space: nowrap;
+}
+.gamification-reward-row {
+  display: flex;
+  gap: 15px;
+}
+.gamification-reward-row strong {
+  color: var(--brass-ink);
+}
+.gamification-leaderboard {
+  display: grid;
+  gap: 14px;
+}
+.gamification-leaderboard-note {
+  margin: -7px 0 0 !important;
+  font-size: 0.8rem !important;
+}
+.gamification-leaderboard-period h3 {
+  margin: 0 0 7px;
+  font: 700 0.88rem var(--font-heading);
+}
+.gamification-leaderboard-period ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gamification-leaderboard-period li {
+  display: grid;
+  grid-template-columns: 30px minmax(100px, 1fr) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+}
+.gamification-rank {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.gamification-learner-name {
+  color: var(--text);
+  font-weight: 650;
+}
+.gamification-review-card-head {
+  align-items: flex-start;
+}
+.gamification-review-scheduled {
+  color: var(--brand-forest);
+}
+.gamification-button-link {
+  justify-self: start;
+}
+@media (max-width: 900px) {
+  .gamification-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gamification-mastery-row {
+    grid-template-columns: minmax(140px, 1fr) 1fr 36px;
+  }
+  .gamification-review-date {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .gamification-page {
+    gap: 14px;
+  }
+  .gamification-summary-grid,
+  .gamification-badge-grid,
+  .gamification-challenge-grid,
+  .gamification-review-grid {
+    grid-template-columns: 1fr;
+  }
+  .gamification-panel {
+    padding: 17px;
+  }
+  .gamification-mastery-row {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+  .gamification-mastery-copy {
+    grid-column: 1 / -1;
+  }
+  .gamification-mastery-meter {
+    grid-column: 1;
+  }
+  .gamification-mastery-pct {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .gamification-review-date {
+    grid-column: 1 / -1;
+  }
+  .gamification-leaderboard-period li {
+    grid-template-columns: 26px minmax(80px, 1fr) auto;
+    gap: 8px;
+  }
+  .gamification-leaderboard-period li > span:nth-child(3) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gamification-meter > span,
+  .gamification-button {
+    transition: none;
+  }
+}

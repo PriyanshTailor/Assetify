@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const sandboxApi = createApiService({ portfolio: proposed("GET", "owner only", ["sandbox_portfolios", "sandbox_assets"]), simulateTransaction: proposed("POST", "owner only; atomic idempotent simulation", ["sandbox_portfolios", "sandbox_transactions"]), scenario: proposed("POST", "owner only", ["shock_scenarios", "shock_scenario_runs"]) });

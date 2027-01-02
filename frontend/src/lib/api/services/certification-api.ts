@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const certificationApi = createApiService({ tracks: proposed("GET", "active tracks only; no answer keys", ["certification_tracks"]), startAttempt: proposed("POST", "self only; backend question selection", ["assessment_attempts"]), submitAttempt: proposed("POST", "attempt owner; idempotent backend scoring", ["assessment_attempts", "credentials"]), passport: proposed("GET", "credential owner only", ["credentials"]), verify: proposed("GET", "public allowlisted projection", ["credentials"]) });

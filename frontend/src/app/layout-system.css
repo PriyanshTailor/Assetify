@@ -1,0 +1,419 @@
+/* ASSETIFY Global Design System — Typography, Spacing & Layout Tokens (TERRAFORM) */
+
+:root {
+  /* --- Fluid Typography Scale --- */
+  --type-hero: clamp(2.75rem, 5vw, 4.5rem);        /* 44px -> 72px */
+  --type-page: clamp(2.125rem, 3vw, 2.75rem);      /* 34px -> 44px */
+  --type-section: clamp(1.5rem, 2.2vw, 2rem);      /* 24px -> 32px */
+  --type-card: clamp(1.1875rem, 1.4vw, 1.375rem);  /* 19px -> 22px */
+  --type-body: clamp(1rem, 1.1vw, 1.0625rem);      /* 16px -> 17px */
+  --type-nav: 0.9375rem;
+  --type-label: 0.95rem;
+  --type-support: 0.96875rem;
+  --type-meta: 0.85rem;
+
+  /* Backwards-compatible aliases */
+  --type-hero-title: var(--type-hero);
+  --type-page-title: var(--type-page);
+  --type-section-title: var(--type-section);
+  --type-card-title: var(--type-card);
+  --type-body-default: var(--type-body);
+  --type-body-support: var(--type-support);
+
+  /* --- Spacing Tokens --- */
+  --space-page-x: clamp(1rem, 2.5vw, 2.5rem);
+  --space-page-y: clamp(1.5rem, 2.6vw, 2.5rem);
+  --space-section: clamp(2rem, 3.6vw, 3.25rem);
+  --space-card: clamp(1.25rem, 2vw, 1.75rem);
+  --space-form: 1.125rem;
+  --space-grid: clamp(1rem, 1.6vw, 1.5rem);
+  --space-nav: 0.375rem;
+
+  /* --- Container Widths --- */
+  --page-max-narrow: 920px;
+  --page-max-default: 1280px;
+  --page-max-wide: 1440px;
+}
+
+/* --- Containers --- */
+.tf-page-container {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-page-y) var(--space-page-x);
+}
+
+.tf-page-container-narrow { max-width: var(--page-max-narrow); }
+.tf-page-container-default { max-width: var(--page-max-default); }
+.tf-page-container-wide { max-width: var(--page-max-wide); }
+
+.tf-section-container {
+  width: 100%;
+  margin-block: var(--space-section);
+}
+
+.tf-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  gap: var(--space-grid);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .tf-content-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Headings --- */
+.tf-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.tf-section-heading-copy {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.tf-kicker {
+  margin: 0;
+  color: var(--brand-sage);
+  font-size: var(--type-meta);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tf-section-heading h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--type-section);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--text);
+}
+
+.tf-section-description {
+  margin: 0;
+  max-width: 65ch;
+  font-size: var(--type-support);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* --- Responsive Card Grids --- */
+.tf-card-grid {
+  display: grid;
+  gap: var(--space-grid);
+  align-items: stretch;
+}
+
+.tf-card-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tf-card-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tf-card-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1024px) {
+  .tf-card-grid-4,
+  .tf-card-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .tf-card-grid-2,
+  .tf-card-grid-3,
+  .tf-card-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tf-form-container {
+  display: grid;
+  gap: var(--space-form);
+  width: 100%;
+  max-width: 640px;
+}
+
+/* --- Unified State Patterns (Empty / Loading / Error) --- */
+.tf-state-card {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 4vw, 3rem) var(--space-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.tf-state-card.is-error {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+}
+
+.tf-state-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-container);
+  color: var(--primary);
+}
+
+.tf-state-card.is-error .tf-state-icon {
+  background: var(--danger-surface);
+  color: var(--danger);
+}
+
+.tf-state-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--type-card);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tf-state-card p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--type-support);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.tf-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+/* --- Breadcrumbs --- */
+.tf-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--type-meta);
+  color: var(--text-secondary);
+}
+
+.tf-breadcrumbs a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.tf-breadcrumbs a:hover {
+  color: var(--primary);
+}
+
+.tf-breadcrumbs [aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* --- Indic Script Typography Support --- */
+:root[data-lang="hi"],
+:root[data-lang="mr"] {
+  --font-body: var(--font-inter), var(--font-devanagari), "Noto Sans Devanagari", sans-serif;
+  --font-heading: var(--font-manrope), var(--font-devanagari), "Noto Sans Devanagari", sans-serif;
+}
+
+:root[data-lang="gu"] {
+  --font-body: var(--font-inter), var(--font-gujarati), "Noto Sans Gujarati", sans-serif;
+  --font-heading: var(--font-manrope), var(--font-gujarati), "Noto Sans Gujarati", sans-serif;
+}
+
+:root[data-lang="ta"] {
+  --font-body: var(--font-inter), var(--font-tamil), "Noto Sans Tamil", sans-serif;
+  --font-heading: var(--font-manrope), var(--font-tamil), "Noto Sans Tamil", sans-serif;
+}
+
+:root[data-lang="kn"] {
+  --font-body: var(--font-inter), var(--font-kannada), "Noto Sans Kannada", sans-serif;
+  --font-heading: var(--font-manrope), var(--font-kannada), "Noto Sans Kannada", sans-serif;
+}
+
+/* --- Auth Balanced Above-the-Fold UX --- */
+.auth-site {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.auth-site-header,
+.auth-site-footer {
+  padding-block: 0.75rem;
+}
+
+.auth-site-grid {
+  flex: 1;
+  width: 100%;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  padding-block: clamp(0.75rem, 2vh, 1.5rem);
+}
+
+.auth-site-grid.is-centered {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+.auth-site-grid.is-centered .auth-site-main {
+  width: 100%;
+  justify-content: center;
+}
+
+.auth-site-grid.is-split {
+  max-width: 1120px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+}
+
+.auth-route-content {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+}
+
+.auth-card.auth-card-wide {
+  max-width: 580px;
+}
+
+.auth-card-heading {
+  margin-bottom: 1.15rem;
+}
+
+.auth-emblem {
+  margin-bottom: 0.85rem;
+}
+
+.auth-card h1 {
+  font-size: clamp(1.65rem, 2.3vw, 2.05rem);
+  line-height: 1.15;
+}
+
+.auth-card-heading > p {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.48;
+}
+
+.auth-form {
+  gap: 0.875rem;
+}
+
+.auth-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.auth-field {
+  gap: 0.35rem;
+}
+
+.auth-field > label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-field .ui-input {
+  min-height: 48px;
+  height: 48px;
+  font-size: 0.975rem;
+}
+
+.auth-inline-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.1rem;
+  font-size: 0.875rem;
+}
+
+.auth-consents {
+  gap: 0.5rem;
+}
+
+.auth-consents > label {
+  font-size: 0.85rem;
+  line-height: 1.42;
+}
+
+.auth-submit {
+  min-height: 48px;
+  font-size: 0.975rem;
+}
+
+.auth-switch {
+  margin-top: 0.95rem;
+  font-size: 0.9rem;
+}
+
+.auth-security-note {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .auth-site-grid.is-split {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 580px;
+  }
+
+  .auth-editorial {
+    padding: 0;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Equal-height course cards with bottom-aligned actions --- */
+.learning-course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.learning-course-card > :last-child {
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .calc-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .calc-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

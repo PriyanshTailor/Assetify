@@ -20,3 +20,13 @@ desktop.ini
 dist/
 build/
 tmp/
+
+# Next.js and test artifacts
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+.playwright-browsers/

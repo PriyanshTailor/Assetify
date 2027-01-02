@@ -1,0 +1,201 @@
+/* Shared responsive layout rules. Feature styles stay in their own modules. */
+:root {
+  --layout-content-max: 90rem;
+  --layout-page-inline: clamp(1rem, 1.8vw, 2.125rem);
+  --layout-page-block: clamp(1.5rem, 2.5vw, 2.5rem);
+  --layout-section-gap: clamp(1.25rem, 1.8vw, 1.75rem);
+  --layout-grid-gap: clamp(0.75rem, 1.2vw, 1.125rem);
+  --layout-card-padding: clamp(1rem, 1.35vw, 1.375rem);
+}
+.page-area {
+  width: min(100%, var(--layout-content-max));
+  padding: var(--layout-page-block) var(--layout-page-inline)
+    clamp(2rem, 3.5vw, 3.5rem);
+}
+
+.page-area > * {
+  min-width: 0;
+}
+
+.page-area > * > * {
+  min-width: 0;
+}
+
+.page-area
+  :is(
+    .dashboard-home,
+    .learning-page,
+    .sandbox-page,
+    .calculator-directory,
+    .calculator-workspace,
+    .deal-home,
+    .deal-intake,
+    .deal-report-page,
+    .product-directory-page,
+    .product-detail-page,
+    .product-compare-page,
+    .purchase-page,
+    .family-page,
+    .advisor-page,
+    .kg-page,
+    .gamification-page,
+    .cert-page,
+    .community-page,
+    .scam-page,
+    .admin-page,
+    .vernacular-page,
+    .dashboard-onboarding-page,
+    .auth-account-page
+  ) {
+  box-sizing: border-box;
+  padding-inline: 0;
+}
+
+.page-area
+  :is(
+    .dash-main-grid,
+    .dash-summary-grid,
+    .learning-course-grid,
+    .sandbox-overview-grid,
+    .sandbox-detail-grid,
+    .sandbox-trade-layout,
+    .product-card-grid,
+    .product-detail-grid,
+    .admin-stat-grid,
+    .admin-overview-grid,
+    .community-needs-grid,
+    .cert-process-grid,
+    .cert-exam-info,
+    .offline-grid,
+    .kg-workspace,
+    .advisor-shell
+  )
+  > * {
+  min-width: 0;
+}
+
+.page-area
+  :is(
+    .dash-main-grid,
+    .dash-summary-grid,
+    .sandbox-overview-grid,
+    .sandbox-detail-grid,
+    .product-card-grid,
+    .admin-stat-grid,
+    .admin-overview-grid,
+    .cert-process-grid,
+    .cert-exam-info,
+    .offline-grid
+  ) {
+  gap: var(--layout-grid-gap);
+}
+
+.page-area
+  :is(
+    .dash-panel,
+    .sandbox-panel,
+    .sandbox-stat-card,
+    .admin-stat,
+    .admin-panel,
+    .cert-process-grid article
+  ) {
+  padding: var(--layout-card-padding);
+}
+
+.page-area
+  :is(
+    .sandbox-table-wrap,
+    .product-comparison-table-wrap,
+    .ui-table-wrap,
+    .data-table-wrap
+  ) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-area
+  :is(
+    .sandbox-chart-shell,
+    .sandbox-chart-box,
+    .product-history-chart,
+    .calc-chart,
+    .recharts-responsive-container
+  ) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-area :is(.ui-dialog, [role="dialog"]) {
+  max-height: min(90dvh, 48rem);
+  overscroll-behavior: contain;
+}
+
+.page-area :is(.ui-dropdown-menu, .profile-menu, .notification-panel) {
+  max-width: min(22rem, calc(100vw - 1.5rem));
+  max-height: min(70dvh, 32rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 56.25rem) {
+  .page-area {
+    --layout-page-inline: clamp(1rem, 2.8vw, 1.5rem);
+    --layout-page-block: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .page-area .dash-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-area .dash-secondary-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-area .dash-secondary-column > .dash-privacy-note {
+    grid-column: 1 / -1;
+  }
+
+  .page-area .dash-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-area .admin-stat-grid,
+  .page-area .admin-overview-grid,
+  .page-area .cert-process-grid,
+  .page-area .cert-exam-info,
+  .page-area .offline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .page-area {
+    --layout-page-inline: 1rem;
+    --layout-page-block: 1.25rem;
+    --layout-grid-gap: 0.75rem;
+    --layout-card-padding: 1rem;
+  }
+
+  .page-area .dash-secondary-column,
+  .page-area .admin-overview-grid,
+  .page-area .cert-process-grid,
+  .page-area .cert-exam-info,
+  .page-area .offline-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-area :is(.dash-panel-heading, .admin-heading) {
+    align-items: flex-start;
+  }
+
+  .page-area :is(.dash-panel-heading, .admin-heading, .community-hero) {
+    flex-wrap: wrap;
+  }
+
+  .page-area :is(.ui-dialog, [role="dialog"]) {
+    width: min(100%, 34rem);
+    max-height: calc(100dvh - 1.5rem);
+  }
+}

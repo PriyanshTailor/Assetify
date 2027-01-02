@@ -1,0 +1,26 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Award, BookOpenCheck, CircleAlert, Clock3, ExternalLink, LockKeyhole, ShieldCheck } from "lucide-react";
+import { getServerI18n } from "@/lib/i18n/server";
+import { SUITE_MESSAGES } from "@/lib/i18n/suite-messages";
+
+export async function CertificationCatalogue() {
+  const { language } = await getServerI18n();
+  const c = (SUITE_MESSAGES[language] ?? SUITE_MESSAGES.en).certs;
+  return <div className="cert-page"><header className="cert-hero"><div><p className="dash-eyebrow">{c.eyebrow}</p><h1>{c.title}</h1><p>{c.subtitle}</p></div><Link href="/account/credentials" className="ui-button ui-button-secondary"><Award size={16} /> {c.passportCta}</Link></header><section className="cert-trust" role="note"><ShieldCheck size={19} /><p>{c.trustNote}</p></section><section className="cert-empty"><span><BookOpenCheck size={22} /></span><h2>{c.emptyTitle}</h2><p>{c.emptyCopy1}</p><p>{c.emptyCopy2}</p></section><div className="cert-process-grid"><article><span>01</span><h3>{c.step1Title}</h3><p>{c.step1Copy}</p></article><article><span>02</span><h3>{c.step2Title}</h3><p>{c.step2Copy}</p></article><article><span>03</span><h3>{c.step3Title}</h3><p>{c.step3Copy}</p></article></div></div>;
+}
+
+export function CertificationTrackUnavailable({ trackCode }: { trackCode: string }) {
+  return <div className="cert-page"><Link className="cert-back" href="/certifications"><ArrowLeft size={15} /> Certification catalogue</Link><section className="cert-empty"><span><CircleAlert size={22} /></span><p className="dash-eyebrow">TRACK DETAILS</p><h1>Certification details unavailable</h1><p>No active track record for <code>{trackCode}</code> is available from a first-party certification service. Prerequisites and examination instructions are not inferred.</p><Link href="/certifications" className="ui-button ui-button-secondary">Browse certifications <ArrowRight size={15} /></Link></section></div>;
+}
+
+export function AssessmentUnavailable({ trackCode }: { trackCode: string }) {
+  return <div className="cert-page cert-assessment"><Link className="cert-back" href={`/certifications/${encodeURIComponent(trackCode)}`}><ArrowLeft size={15} /> Track details</Link><header className="cert-assessment-head"><p className="dash-eyebrow">CERTIFICATION EXAMINATION</p><h1>Assessment unavailable</h1><p>Track: <code>{trackCode}</code></p></header><section className="cert-trust"><LockKeyhole size={19} /><p>This examination cannot start without the backend assessment service. No questions, answer keys, timer, pass status or retry eligibility are generated in the browser.</p></section><section className="cert-exam-info"><div><Clock3 size={19} /><span><strong>Timer and attempt expiry</strong><small>Must be enforced by the assessment service.</small></span></div><div><BookOpenCheck size={19} /><span><strong>Question selection and answers</strong><small>Random selection and answer evaluation stay server-side.</small></span></div><div><Award size={19} /><span><strong>Results and credential issuance</strong><small>Only persisted assessment results can issue a credential.</small></span></div></section><p className="cert-footnote">Your attempt has not started. You will not be charged a retry or cooldown by viewing this page.</p></div>;
+}
+
+export function CredentialPassportUnavailable() {
+  return <div className="cert-page"><header className="cert-hero"><div><p className="dash-eyebrow">YOUR VERIFIED LEARNING RECORD</p><h1>Credential passport</h1><p>View and share credentials issued for completed ASSETIFY assessments.</p></div><span className="cert-passport-icon"><Award size={22} /></span></header><section className="cert-trust"><LockKeyhole size={19} /><p>Credential records are private to the authenticated holder. This page does not create, infer or sign credentials.</p></section><section className="cert-empty"><span><Award size={22} /></span><h2>Credential service is not connected</h2><p>No private credential records can be loaded. The passport requires authorised access to <code>credentials</code> records and their holder ownership.</p></section><section className="cert-credential-fields"><h2>Credential details shown when available</h2><ul><li>Title, holder and verification code</li><li>Issue date, expiry date and status</li><li>Backend-recorded assessment score</li><li>QR link to an independent verification page</li></ul></section></div>;
+}
+
+export function PublicCredentialVerification({ code }: { code: string }) {
+  return <div className="cert-public-verify"><section className="cert-verify-card"><span className="cert-verify-icon"><ShieldCheck size={25} /></span><p className="dash-eyebrow">ASSETIFY CREDENTIAL CHECK</p><h1>Verification unavailable</h1><p>No independent verification service is configured. This page cannot confirm whether a credential is valid, expired or revoked.</p><dl><div><dt>Submitted code</dt><dd>{code}</dd></div><div><dt>Verification status</dt><dd>Not checked</dd></div></dl><p className="cert-verify-warning"><CircleAlert size={16} /> Do not rely on an unverified screenshot or copied credential details.</p><Link href="/certifications">Explore certifications <ExternalLink size={14} /></Link></section></div>;
+}

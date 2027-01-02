@@ -1,0 +1,2 @@
+import { createApiService, proposed } from "../service-factory";
+export const communityApi = createApiService({ feed: proposed("GET", "published threads and visible replies", ["forum_threads", "forum_replies"]), createThread: proposed("POST", "authenticated author; moderation workflow", ["forum_threads"]), reply: proposed("POST", "authenticated author; visible thread", ["forum_replies"]), report: proposed("POST", "authenticated reporter", ["content_reports"]) });
